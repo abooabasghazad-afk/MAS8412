@@ -1,0 +1,10 @@
+PHP_VERSION=8.3.35
+PHP_SAPI=cgi-fcgi
+PHP_BINARY=/opt/alt/php83/usr/bin/php-cgi
+SHELL_EXEC=no
+PROC_OPEN=no
+PHAR=yes
+ZIP=yes
+CURL=yes
+OPENSSL=yes
+PDO_MYSQL=yes
