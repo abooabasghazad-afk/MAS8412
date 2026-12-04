@@ -1,0 +1,72 @@
+[16-Oct-2026 23:13:04 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:04 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:04 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:09 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:09 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:09 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:36 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:36 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:36 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:38 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:38 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:13:38 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:17:45 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:17:45 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:17:45 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:13 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:13 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:13 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:17 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:17 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:17 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:21 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:21 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:21 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:38 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:38 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:38 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:40 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:40 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[16-Oct-2026 23:58:40 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 00:56:39 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 00:56:39 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 00:56:39 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 01:10:53 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 01:10:53 Asia/Tehran] PHP Warning:  require(/home/mastim/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/mastim/public_html/index.php on line 14
+[17-Oct-2026 01:10:53 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/mastim/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/mastim/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/mastim/public_html/index.php on line 14
