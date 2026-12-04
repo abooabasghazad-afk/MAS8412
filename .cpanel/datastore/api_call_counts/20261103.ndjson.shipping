@@ -1,0 +1,2 @@
+[{"interface":"","api_family":"UAPI","success":1,"function":"get_stats","module":"StatsBar","origin":"cli","count":1}]
+[{"interface":"","api_family":"UAPI","function":"get_stats","success":1,"module":"StatsBar","origin":"cli","count":1}]

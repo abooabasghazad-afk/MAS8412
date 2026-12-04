@@ -1,0 +1,1 @@
+{"statusmsg":"Ran adminbin Cpanel/ftp/LISTSTORE","mode":"simple","status":1,"version":"2.4","exit_code":0,"error":0,"data":[{"user":"mastim","homedir":"/home/mastim","type":"main"},{"user":"mastim_logs","homedir":"/etc/apache2/logs/domlogs/mastim","type":"logaccess"}],"timeout":0,"action":"fetch"}

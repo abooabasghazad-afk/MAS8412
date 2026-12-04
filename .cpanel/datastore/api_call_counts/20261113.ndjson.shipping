@@ -1,0 +1,4 @@
+[{"api_family":"UAPI","interface":"","function":"get_stats","success":1,"origin":"cli","module":"StatsBar","count":1}]
+[{"interface":"","api_family":"UAPI","function":"get_stats","success":1,"origin":"cli","module":"StatsBar","count":1}]
+[{"count":1,"module":"StatsBar","origin":"cli","function":"get_stats","success":1,"api_family":"UAPI","interface":""}]
+[{"api_family":"UAPI","interface":"","function":"get_stats","success":1,"module":"StatsBar","origin":"cli","count":1}]

@@ -1,0 +1,7 @@
+[{"module":"StatsBar","origin":"cli","count":1,"api_family":"UAPI","interface":"","success":1,"function":"get_stats"}]
+[{"count":1,"origin":"interface","module":"Ftp","success":1,"function":"set_anonymous_ftp","api_family":"UAPI","interface":"cpanel"}]
+[{"success":1,"function":"get_user_information","api_family":"UAPI","interface":"cpanel","count":1,"module":"Variables","origin":"interface"}]
+[{"origin":"interface","module":"Quota","count":1,"api_family":"UAPI","interface":"cpanel","function":"get_quota_info","success":1}]
+[{"count":1,"origin":"cli","module":"StatsBar","function":"get_stats","success":1,"api_family":"UAPI","interface":""}]
+[{"count":1,"origin":"cli","module":"StatsBar","function":"get_stats","success":1,"api_family":"UAPI","interface":""}]
+[{"api_family":"UAPI","interface":"","function":"get_stats","success":1,"origin":"cli","module":"StatsBar","count":1}]
