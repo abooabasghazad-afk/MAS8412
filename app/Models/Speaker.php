@@ -22,6 +22,8 @@ class Speaker extends Model
         'presence_last_seen_at_ms' => 'integer',
         'created_at_ms' => 'integer',
         'updated_at_ms' => 'integer',
+        'hand_raised_at_ms' => 'integer',
+        'attendance_ms' => 'integer',
     ];
 
     public function room(): BelongsTo

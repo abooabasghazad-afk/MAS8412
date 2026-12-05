@@ -14,6 +14,12 @@ abstract class MasFeatureTestCase extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        \App\Services\SiteSettings::flushCache();
+    }
+
     /** @return array{session: string, csrf: string, user: array<string, mixed>} */
     protected function registerUser(string $username = 'owner', string $password = 'password123'): array
     {
@@ -45,15 +51,24 @@ abstract class MasFeatureTestCase extends TestCase
     /** ادامهٔ زنجیرهٔ تست با احراز کوکی + هدر CSRF (مثل مرورگر). */
     protected function authed(array $auth): static
     {
+        // MAS کوکی‌های خود را بدون EncryptCookies لاراول مدیریت می‌کند؛ بنابراین
+        // درخواست‌های JSON باید withCredentials و کوکی رمزنشده ارسال کنند.
         return $this
-            ->withCookie('mas_session', $auth['session'])
+            ->disableCookieEncryption()
+            ->withCredentials()
+            ->withUnencryptedCookie('mas_session', $auth['session'])
             ->withHeader('X-CSRF-Token', $auth['csrf']);
     }
 
     /** پاک‌کردن کوکی‌های پیش‌فرض تست برای صدا زدن endpointهای عمومی. */
     protected function anonymous(): static
     {
-        return $this->withCookies([]);
+        $this->disableCookieEncryption();
+        $this->withCredentials();
+        $this->defaultCookies = [];
+        $this->unencryptedCookies = [];
+
+        return $this;
     }
 
     /** ساخت اتاق از API و برگرداندن پاسخ جزئیات (شامل public_token و سخنران‌ها). */
@@ -76,6 +91,21 @@ abstract class MasFeatureTestCase extends TestCase
         $detail->assertOk();
 
         return $detail->json('room');
+    }
+
+    /**
+     * آپلود multipart با کوکی و هدر CSRF (call() خام لاراول نه کوکی پیش‌فرض و نه هدر پیش‌فرض را نمی‌فرستد).
+     */
+    protected function authedUpload(array $auth, string $method, string $uri, array $parameters = [], array $files = []): TestResponse
+    {
+        return $this->authed($auth)->call(
+            $method,
+            $uri,
+            $parameters,
+            $this->prepareCookiesForRequest(),
+            $files,
+            $this->transformHeadersToServerVars($this->defaultHeaders),
+        );
     }
 
     /** نام‌گذاری اسلات سخنران از مسیر ویرایش مالک. */

@@ -24,6 +24,7 @@
         <env name="MAS_SECRET_KEY" value="phpunit-test-secret-key-0123456789abcdef"/>
         <env name="MAS_STORAGE_DIR" value="/tmp/mas-phpunit-uploads"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="HASH_DRIVER" value="bcrypt"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>

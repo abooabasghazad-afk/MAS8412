@@ -93,6 +93,9 @@ class RoomController extends Controller
         $summary['speakers'] = $speakers;
         $summary['files'] = $files;
         $summary['recordings'] = $recordings;
+        $engagement = app(\App\Services\RoomEngagementService::class);
+        $summary['hand_raises'] = $engagement->pendingHands($room);
+        $summary['notes'] = $engagement->listNotes($room);
 
         return response()->json(['ok' => true, 'room' => $summary]);
     }

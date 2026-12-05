@@ -26,7 +26,7 @@ class ApiRateLimitMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $path = '/'.ltrim($request->path(), '/');
-        if (! str_starts_with($path, '/api/') || str_starts_with($path, '/api/public/')) {
+        if (! str_starts_with($path, '/api/') || str_starts_with($path, '/api/public/') || str_starts_with($path, '/api/internal/')) {
             return $next($request);
         }
 
@@ -39,7 +39,10 @@ class ApiRateLimitMiddleware
                 60,
             );
         } catch (RateLimitExceededError $e) {
-            return response()->json($e->toArray(), 429, ['Retry-After' => (string) $e->retryAfterSeconds]);
+            $body = $e->toArray();
+            $body['error']['message'] = \App\Support\I18n::translate($body['error']['message'], $body['error']['code']);
+
+            return response()->json($body, 429, ['Retry-After' => (string) $e->retryAfterSeconds]);
         } catch (\Throwable $e) {
             // قفل موقت دیتابیس (SQLite busy) نباید کل API را از کار بیندازد؛ عبور با لاگ.
             Log::warning('API rate limiter unavailable, bypassing: '.$e->getMessage());

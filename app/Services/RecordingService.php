@@ -32,6 +32,7 @@ class RecordingService
     public function __construct(
         public readonly Settings $settings,
         private readonly StorageBackend $storage,
+        private readonly QuotaService $quotas,
     ) {
     }
 
@@ -203,7 +204,7 @@ class RecordingService
             $roomReserved = (int) RecordingSession::query()
                 ->where('room_id', $room->id)->whereIn('status', $activeStatuses)
                 ->sum('bytes_received');
-            if ($room->storage_used_bytes + $roomReserved + $length > $this->settings->maxRoomStorageBytes()) {
+            if ($room->storage_used_bytes + $roomReserved + $length > $this->quotas->maxRoomStorageBytes()) {
                 throw new QuotaExceededError('سقف فضای اتاق برای دریافت این تکهٔ ضبط کافی نیست.');
             }
 
@@ -214,7 +215,7 @@ class RecordingService
                     ->where('rooms.owner_id', $owner->id)
                     ->whereIn('recording_sessions.status', $activeStatuses)
                     ->sum('recording_sessions.bytes_received');
-                if ($owner->storage_used_bytes + $ownerReserved + $length > $this->settings->maxUserStorageBytes()) {
+                if ($owner->storage_used_bytes + $ownerReserved + $length > $this->quotas->maxUserStorageBytes($owner)) {
                     throw new QuotaExceededError('سقف کل فضای حساب برای دریافت این تکهٔ ضبط کافی نیست.');
                 }
             }
@@ -332,7 +333,7 @@ class RecordingService
             $roomReserved = (int) RecordingSession::query()
                 ->where('room_id', $room->id)->where('id', '!=', $rec->id)
                 ->whereIn('status', self::BLOCKING_STATUSES)->sum('bytes_received');
-            if ($room->storage_used_bytes + $roomReserved + $totalExpected > $this->settings->maxRoomStorageBytes()) {
+            if ($room->storage_used_bytes + $roomReserved + $totalExpected > $this->quotas->maxRoomStorageBytes($owner)) {
                 $this->pauseSession($rec, 'سقف فضای اتاق برای ذخیرهٔ ضبط و نشست‌های دیگر کافی نیست.');
                 throw new QuotaExceededError('فضای اتاق با احتساب ضبط‌های دیگر برای ذخیرهٔ این فایل کافی نیست.');
             }
@@ -346,7 +347,7 @@ class RecordingService
                     ->whereIn('recording_sessions.status', self::BLOCKING_STATUSES)
                     ->sum('recording_sessions.bytes_received');
             }
-            if ($owner && $owner->storage_used_bytes + $ownerReserved + $totalExpected > $this->settings->maxUserStorageBytes()) {
+            if ($owner && $owner->storage_used_bytes + $ownerReserved + $totalExpected > $this->quotas->maxUserStorageBytes($owner)) {
                 $this->pauseSession($rec, 'سقف فضای حساب با احتساب ضبط‌های دیگر برای ذخیره کافی نیست.');
                 throw new QuotaExceededError('سقف فضای حساب با احتساب فایل‌های ذخیره‌شده و ضبط‌های در حال دریافت کافی نیست.');
             }

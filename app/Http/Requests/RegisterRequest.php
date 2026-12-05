@@ -23,7 +23,8 @@ class RegisterRequest extends MasFormRequest
             'age' => ['nullable', 'integer', 'min:1', 'max:120'],
             'job' => ['nullable', 'string', 'max:120'],
             'timezone' => ['nullable', 'string', 'max:64', Rule::in(timezone_identifiers_list())],
-            'calendar' => ['nullable', Rule::in(['jalali', 'gregorian'])],
+            'calendar' => ['nullable', Rule::in(['jalali', 'gregorian', 'hijri'])],
+            'locale' => ['nullable', Rule::in(['fa', 'en', 'ar'])],
         ];
     }
 }

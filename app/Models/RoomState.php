@@ -21,6 +21,11 @@ class RoomState extends Model
         'overtime_ms' => 'integer',
         'updated_at_ms' => 'integer',
         'version' => 'integer',
+        'phase_running' => 'boolean',
+        'phase_started_at_ms' => 'integer',
+        'phase_elapsed_ms' => 'integer',
+        'phase_limit_seconds' => 'integer',
+        'soft_time_up' => 'boolean',
     ];
 
     public function room(): BelongsTo

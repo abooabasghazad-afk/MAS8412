@@ -22,6 +22,8 @@ class MasCsrfMiddleware
         '/api/auth/login',
         '/api/auth/register',
         '/api/auth/recover-password',
+        '/api/internal/realtime/verify-share',
+        '/api/internal/realtime/publisher-disconnected',
     ];
 
     public function __construct(
@@ -73,7 +75,7 @@ class MasCsrfMiddleware
             'ok' => false,
             'error' => [
                 'code' => $code,
-                'message' => 'درخواست امنیتی معتبر نیست. لطفاً صفحه را تازه‌سازی کنید.',
+                'message' => \App\Support\I18n::translate('درخواست امنیتی معتبر نیست. لطفاً صفحه را تازه‌سازی کنید.'),
                 'details' => new \stdClass,
             ],
         ], 403);

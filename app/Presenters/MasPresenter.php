@@ -7,6 +7,7 @@ use App\Models\Room;
 use App\Models\Speaker;
 use App\Models\SpeechFile;
 use App\Models\User;
+use App\Services\RoomModeService;
 use App\Services\RoomService;
 
 /**
@@ -31,6 +32,12 @@ class MasPresenter
             'storage_used_bytes' => $user->storage_used_bytes,
             'created_at_ms' => $user->created_at_ms,
             'has_recovery_code' => ! empty($user->recovery_code_hash),
+            'profile_completed' => (bool) $user->profile_completed,
+            'locale' => $user->locale ?: 'fa',
+            'direction' => \App\Support\Mas::directionForLocale($user->locale ?: 'fa'),
+            'number_format' => $user->number_format ?: 'persian',
+            'theme' => $user->theme ?: 'dark',
+            'font_scale' => $user->font_scale ?: 'normal',
         ];
     }
 
@@ -87,6 +94,10 @@ class MasPresenter
             'finished_at_ms' => $speaker->finished_at_ms,
             'elapsed_ms' => $elapsedMs ?? ($timer?->elapsed_ms ?? 0),
             'overtime_ms' => $overtimeMs ?? ($timer?->overtime_ms ?? 0),
+            'side' => (string) ($speaker->side ?? ''),
+            'slogan' => (string) ($speaker->slogan ?? ''),
+            'hand_raised_at_ms' => (int) ($speaker->hand_raised_at_ms ?? 0),
+            'hand_note' => (string) ($speaker->hand_note ?? ''),
         ];
     }
 
@@ -101,6 +112,7 @@ class MasPresenter
         $data['speaker_code'] = $speakerCode;
         $data['presence_status'] = $speaker->presence_status;
         $data['presence_last_seen_at_ms'] = $speaker->presence_last_seen_at_ms;
+        $data['attendance_ms'] = (int) ($speaker->attendance_ms ?? 0);
 
         return $data;
     }
@@ -133,6 +145,16 @@ class MasPresenter
             'created_at_ms' => $room->created_at_ms,
             'speaker_count' => $speakers->count(),
             'active_speaker_count' => $active,
+            'room_mode' => (string) ($room->room_mode ?: 'custom'),
+            'mode_settings' => RoomModeService::modeSettings($room),
+            'side_labels' => RoomModeService::sideLabels($room),
+            'allowed_phases' => RoomModeService::allowedPhases($room),
+            'locale' => (string) ($room->locale ?: 'fa'),
+            'direction' => \App\Support\Mas::directionForLocale($room->locale ?: 'fa'),
+            'screen_share_enabled' => (bool) $room->screen_share_enabled,
+            'speaker_screen_share_enabled' => (bool) $room->speaker_screen_share_enabled,
+            'screen_share' => app(\App\Services\ScreenShareService::class)->status($room),
+            'updated_at_ms' => (int) $room->updated_at_ms,
         ];
     }
 
@@ -181,6 +203,19 @@ class MasPresenter
             'speakers' => $speakers,
             'live_files' => $liveFiles,
             'recording_status' => $snapshot['recording_status'],
+            'room_mode' => $snapshot['room_mode'] ?? ($room->room_mode ?: 'custom'),
+            'mode_settings' => $snapshot['mode_settings'] ?? RoomModeService::modeSettings($room),
+            'side_labels' => $snapshot['side_labels'] ?? RoomModeService::sideLabels($room),
+            'allowed_phases' => $snapshot['allowed_phases'] ?? RoomModeService::allowedPhases($room),
+            'soft_time_up' => (bool) ($snapshot['soft_time_up'] ?? false),
+            'phase' => $snapshot['phase'] ?? 'main',
+            'phase_running' => (bool) ($snapshot['phase_running'] ?? false),
+            'phase_elapsed_ms' => (int) ($snapshot['phase_elapsed_ms'] ?? 0),
+            'phase_remaining_ms' => (int) ($snapshot['phase_remaining_ms'] ?? 0),
+            'phase_limit_ms' => (int) ($snapshot['phase_limit_ms'] ?? 0),
+            'phase_time_up' => (bool) ($snapshot['phase_time_up'] ?? false),
+            'pending_hand_raises' => (int) ($snapshot['pending_hand_raises'] ?? 0),
+            'screen_share' => app(\App\Services\ScreenShareService::class)->status($room),
         ];
     }
 
@@ -229,6 +264,24 @@ class MasPresenter
             'finished_speakers' => $snapshot['finished_speakers'],
             'speakers' => $speakers,
             'live_files' => $liveFiles,
+            'room_mode' => $snapshot['room_mode'] ?? ($room->room_mode ?: 'custom'),
+            'mode_settings' => $snapshot['mode_settings'] ?? RoomModeService::modeSettings($room),
+            'side_labels' => $snapshot['side_labels'] ?? RoomModeService::sideLabels($room),
+            'allowed_phases' => $snapshot['allowed_phases'] ?? RoomModeService::allowedPhases($room),
+            'locale' => (string) ($room->locale ?: 'fa'),
+            'direction' => \App\Support\Mas::directionForLocale($room->locale ?: 'fa'),
+            'soft_time_up' => (bool) ($snapshot['soft_time_up'] ?? false),
+            'phase' => $snapshot['phase'] ?? 'main',
+            'phase_running' => (bool) ($snapshot['phase_running'] ?? false),
+            'phase_elapsed_ms' => (int) ($snapshot['phase_elapsed_ms'] ?? 0),
+            'phase_remaining_ms' => (int) ($snapshot['phase_remaining_ms'] ?? 0),
+            'phase_limit_ms' => (int) ($snapshot['phase_limit_ms'] ?? 0),
+            'phase_time_up' => (bool) ($snapshot['phase_time_up'] ?? false),
+            'stop_reason' => $snapshot['stop_reason'] ?? '',
+            'pending_hand_raises' => (int) ($snapshot['pending_hand_raises'] ?? 0),
+            'hand_raises' => app(\App\Services\RoomEngagementService::class)->pendingHands($room),
+            'notes' => app(\App\Services\RoomEngagementService::class)->listNotes($room, public: true),
+            'screen_share' => app(\App\Services\ScreenShareService::class)->status($room),
         ];
     }
 

@@ -46,6 +46,11 @@ class TimerController extends Controller
             'elapsed_s' => intdiv($snapshot['elapsed_ms'], 1000),
             'overtime_s' => intdiv($snapshot['overtime_ms'], 1000),
             'limit_ms' => $snapshot['limit_ms'],
+            'soft_time_up' => $snapshot['soft_time_up'],
+            'phase' => $snapshot['phase'],
+            'phase_running' => $snapshot['phase_running'],
+            'phase_elapsed_s' => intdiv($snapshot['phase_elapsed_ms'], 1000),
+            'pending_hands' => $snapshot['pending_hand_raises'],
             'speakers' => $speakers,
             'recording_status' => $snapshot['recording_status'],
         ];
@@ -81,6 +86,7 @@ class TimerController extends Controller
             $data['action'],
             $data['speaker_id'] ?? null,
             $data['expected_version'] ?? null,
+            $data['phase'] ?? null,
         );
 
         return response()->json(['ok' => true, 'state' => MasPresenter::timerState($room, $snapshot)]);

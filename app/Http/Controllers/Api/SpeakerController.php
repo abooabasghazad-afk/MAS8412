@@ -9,6 +9,7 @@ use App\Http\Requests\SpeakerReorderRequest;
 use App\Http\Requests\SpeakerUpdateRequest;
 use App\Models\Speaker;
 use App\Presenters\MasPresenter;
+use App\Services\RealtimeService;
 use App\Services\RecordingService;
 use App\Services\RoomService;
 use App\Services\SpeakerService;
@@ -24,6 +25,7 @@ class SpeakerController extends Controller
         private readonly SpeakerService $speakerService,
         private readonly RecordingService $recordingService,
         private readonly Settings $settings,
+        private readonly RealtimeService $realtime,
     ) {
     }
 
@@ -53,11 +55,14 @@ class SpeakerController extends Controller
             age: $data['age'] ?? null,
             description: $data['description'] ?? '',
             speakingSeconds: $data['speaking_seconds'] ?? null,
+            side: $data['side'] ?? null,
+            slogan: $data['slogan'] ?? null,
         );
         if ($room->speaker_mode_enabled) {
             $this->roomService->ensureSpeakerCode($room, $speaker);
             $speaker->save();
         }
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'speaker' => MasPresenter::speaker($speaker)]);
     }
@@ -78,7 +83,10 @@ class SpeakerController extends Controller
             age: $data['age'] ?? null,
             description: $data['description'] ?? '',
             speakingSeconds: $data['speaking_seconds'] ?? null,
+            side: $data['side'] ?? null,
+            slogan: $data['slogan'] ?? null,
         );
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'speaker' => MasPresenter::speaker($updated)]);
     }
@@ -93,6 +101,7 @@ class SpeakerController extends Controller
             $save === null ? null : filter_var($save, FILTER_VALIDATE_BOOL),
             $this->recordingService,
         );
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'message' => 'سخنران با موفقیت حذف شد.']);
     }
@@ -101,6 +110,7 @@ class SpeakerController extends Controller
     {
         $room = $this->roomService->getRoomForUser($roomId, $request->attributes->get('mas_user'));
         $this->speakerService->reorderSpeakers($room, $request->validated()['speaker_ids']);
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'message' => 'ترتیب سخنران‌ها به‌روزرسانی شد.']);
     }
@@ -120,6 +130,7 @@ class SpeakerController extends Controller
     {
         $room = $this->roomService->getRoomForUser($roomId, $request->attributes->get('mas_user'));
         $speaker = $this->speakerService->unfreezeSpeaker($room, $speakerId);
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'speaker' => MasPresenter::speaker($speaker)]);
     }
@@ -128,6 +139,7 @@ class SpeakerController extends Controller
     {
         $room = $this->roomService->getRoomForUser($roomId, $request->attributes->get('mas_user'));
         $this->speakerService->resetAllSpeakers($room, $this->recordingService);
+        $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id]);
 
         return response()->json(['ok' => true, 'message' => 'تمام سخنران‌ها و تایمرها بازنشانی شدند.']);
     }

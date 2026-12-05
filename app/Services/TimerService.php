@@ -19,8 +19,10 @@ use Illuminate\Support\Facades\DB;
  */
 class TimerService
 {
-    public function __construct(private readonly RecordingService $recordingService)
-    {
+    public function __construct(
+        private readonly RecordingService $recordingService,
+        private readonly RealtimeService $realtime,
+    ) {
     }
 
     public function ensureRoomState(Room $room): RoomState
@@ -78,6 +80,10 @@ class TimerService
 
     private function speakerLimitMs(Room $room, Speaker $speaker): int
     {
+        if ($room->room_mode === 'election' && RoomModeService::setting($room, 'equal_time')) {
+            return $room->global_seconds * 1000;
+        }
+
         return ($room->timing_mode === 'individual' ? $speaker->speaking_seconds : $room->global_seconds) * 1000;
     }
 
@@ -87,6 +93,16 @@ class TimerService
             $delta = Mas::nonNegativeDelta($state->started_at_ms, $nowMs);
             if ($state->awaiting_decision) {
                 $state->overtime_ms += $delta;
+            } elseif ($state->soft_time_up) {
+                $limitMs = $this->speakerLimitMs($room, $speaker);
+                $total = $state->elapsed_ms + $delta;
+                if ($total > $limitMs) {
+                    $state->elapsed_ms = $limitMs;
+                    $state->overtime_ms += ($total - $limitMs);
+                } else {
+                    $state->elapsed_ms = $total;
+                    $state->soft_time_up = false;
+                }
             } else {
                 $state->elapsed_ms += $delta;
             }
@@ -157,11 +173,28 @@ class TimerService
             $limitMs = $current ? $this->speakerLimitMs($room, $current) : 300000;
             $elapsed = $state->elapsed_ms;
             $overtime = $state->overtime_ms;
+            $softTimeUp = (bool) $state->soft_time_up;
+            $autoOvertime = (bool) RoomModeService::setting($room, 'auto_overtime', false);
 
             if ($state->running && $state->started_at_ms > 0) {
                 $delta = Mas::nonNegativeDelta($state->started_at_ms, $now);
                 if ($state->awaiting_decision) {
                     $overtime = $state->overtime_ms + $delta;
+                } elseif ($autoOvertime || $softTimeUp) {
+                    // حالت هم‌اندیشی: پس از پایان زمان، تایمر بدون توقف وارد زمان اضافهٔ نرم می‌شود.
+                    $potential = $state->elapsed_ms + $delta;
+                    if ($potential >= $limitMs) {
+                        $elapsed = $limitMs;
+                        $overtime = $state->overtime_ms + ($potential - $limitMs);
+                        $softTimeUp = true;
+                        if (! $state->soft_time_up) {
+                            $state->soft_time_up = true;
+                            $state->version += 1;
+                            $state->save();
+                        }
+                    } else {
+                        $elapsed = $potential;
+                    }
                 } else {
                     $potential = $state->elapsed_ms + $delta;
                     if ($potential >= $limitMs) {
@@ -208,6 +241,38 @@ class TimerService
                 }
             }
 
+            // مرحلهٔ فرعی (نقد مناظره / پرسش‌وپاسخ)
+            $phase = in_array($state->phase, ['rebuttal', 'qa'], true) ? $state->phase : 'main';
+            $phaseLimitMs = max(0, (int) $state->phase_limit_seconds) * 1000;
+            $phaseElapsed = (int) $state->phase_elapsed_ms;
+            $phaseTimeUp = false;
+            if ($phase !== 'main' && $state->phase_running && $state->phase_started_at_ms > 0) {
+                $phaseElapsed += Mas::nonNegativeDelta($state->phase_started_at_ms, $now);
+                if ($phaseLimitMs > 0 && $phaseElapsed >= $phaseLimitMs) {
+                    $phaseElapsed = $phaseLimitMs;
+                    $state->phase_running = false;
+                    $state->phase_elapsed_ms = $phaseLimitMs;
+                    $state->phase_started_at_ms = 0;
+                    $state->version += 1;
+                    $state->updated_at_ms = $now;
+                    $state->save();
+                    $phaseTimeUp = true;
+                }
+            } elseif ($phase !== 'main' && ! $state->phase_running && $phaseLimitMs > 0 && $phaseElapsed >= $phaseLimitMs) {
+                $phaseTimeUp = true;
+            }
+
+            $pendingHands = \App\Models\HandRaiseRequest::query()
+                ->where('room_id', $room->id)
+                ->where('status', 'pending')
+                ->count();
+            $raisedSpeakers = 0;
+            foreach ($speakers as $s) {
+                if ((int) ($s->hand_raised_at_ms ?? 0) > 0) {
+                    $raisedSpeakers++;
+                }
+            }
+
             return [
                 'room_id' => $room->id,
                 'version' => $state->version,
@@ -221,6 +286,18 @@ class TimerService
                 'remaining_ms' => max(0, $limitMs - $elapsed),
                 'overtime_ms' => $overtime,
                 'limit_ms' => $limitMs,
+                'soft_time_up' => $softTimeUp,
+                'phase' => $phase,
+                'phase_running' => (bool) $state->phase_running,
+                'phase_elapsed_ms' => $phaseElapsed,
+                'phase_remaining_ms' => max(0, $phaseLimitMs - $phaseElapsed),
+                'phase_limit_ms' => $phaseLimitMs,
+                'phase_time_up' => $phaseTimeUp,
+                'allowed_phases' => RoomModeService::allowedPhases($room),
+                'room_mode' => (string) ($room->room_mode ?: 'custom'),
+                'mode_settings' => RoomModeService::modeSettings($room),
+                'side_labels' => RoomModeService::sideLabels($room),
+                'pending_hand_raises' => $pendingHands + $raisedSpeakers,
                 'total_speakers' => count($speakers),
                 'finished_speakers' => $finished,
                 'speakers' => $speakers,
@@ -229,14 +306,24 @@ class TimerService
         });
     }
 
+    private function resetPhase(RoomState $state): void
+    {
+        $state->phase = 'main';
+        $state->phase_running = false;
+        $state->phase_started_at_ms = 0;
+        $state->phase_elapsed_ms = 0;
+        $state->phase_limit_seconds = 0;
+    }
+
     /** @return array<string, mixed> */
     public function handleAction(
         Room $room,
         string $action,
         ?int $speakerId = null,
         ?int $expectedVersion = null,
+        ?string $phase = null,
     ): array {
-        return DB::transaction(function () use ($room, $action, $speakerId, $expectedVersion) {
+        $snapshot = DB::transaction(function () use ($room, $action, $speakerId, $expectedVersion, $phase) {
             $state = $this->lockState($room);
             $now = Mas::nowMs();
             $this->getSnapshot($room, $now);
@@ -328,6 +415,7 @@ class TimerService
                     }
                     $state->running = true;
                     $state->awaiting_decision = true;
+                    $state->soft_time_up = false;
                     $state->started_at_ms = $now;
                     $state->stop_reason = '';
                     $state->version += 1;
@@ -360,14 +448,8 @@ class TimerService
                         $speakers,
                         fn (Speaker $s) => ! $s->is_finished && $s->id !== $current->id,
                     ));
-                    $next = null;
-                    foreach ($remaining as $candidate) {
-                        if ($candidate->order_index > $current->order_index) {
-                            $next = $candidate;
-                            break;
-                        }
-                    }
-                    $next ??= ($remaining[0] ?? null);
+                    $next = RoomModeService::pickNextSpeaker($room, $current, $remaining);
+                    $this->resetPhase($state);
 
                     if ($next) {
                         $nextTimer = $this->ensureSpeakerTimer($room->id, $next->id);
@@ -383,6 +465,7 @@ class TimerService
                     }
                     $state->running = false;
                     $state->awaiting_decision = false;
+                    $state->soft_time_up = false;
                     $state->started_at_ms = 0;
                     $state->stop_reason = 'finished';
                     $state->version += 1;
@@ -401,7 +484,9 @@ class TimerService
                         $state->started_at_ms = 0;
                         $state->elapsed_ms = 0;
                         $state->overtime_ms = 0;
+                        $state->soft_time_up = false;
                         $state->stop_reason = '';
+                        $this->resetPhase($state);
                         $timer = $this->ensureSpeakerTimer($room->id, $current->id);
                         $timer->elapsed_ms = 0;
                         $timer->overtime_ms = 0;
@@ -447,10 +532,64 @@ class TimerService
                     $state->current_index = array_search($target, $speakers, true);
                     $state->elapsed_ms = $targetTimer->elapsed_ms;
                     $state->overtime_ms = $targetTimer->overtime_ms;
+                    $state->soft_time_up = $targetTimer->overtime_ms > 0;
                     $state->running = false;
                     $state->awaiting_decision = false;
                     $state->started_at_ms = 0;
                     $state->stop_reason = 'switched';
+                    $this->resetPhase($state);
+                    $state->version += 1;
+                    break;
+
+                case 'start_phase':
+                    $requestedPhase = in_array($phase, ['rebuttal', 'qa'], true) ? $phase : '';
+                    if ($requestedPhase === '' || ! in_array($requestedPhase, RoomModeService::allowedPhases($room), true)) {
+                        throw new ValidationAppError('این مرحله در حالت فعلی اتاق فعال نیست.');
+                    }
+                    if ($state->phase_running) {
+                        throw new ConflictError('مرحلهٔ فرعی در حال اجراست.', code: 'PHASE_ALREADY_RUNNING');
+                    }
+                    if ($state->running && $current) {
+                        $this->syncCurrentTimer($state, $room, $current, $now);
+                        $state->running = false;
+                        $state->started_at_ms = 0;
+                        if ($recordingOn) {
+                            $this->recordingService->pause($room->id, $current->id);
+                        }
+                    }
+                    $state->phase = $requestedPhase;
+                    $state->phase_limit_seconds = RoomModeService::phaseLimitSeconds($room, $requestedPhase);
+                    $state->phase_elapsed_ms = 0;
+                    $state->phase_started_at_ms = $now;
+                    $state->phase_running = true;
+                    $state->version += 1;
+                    break;
+
+                case 'pause_phase':
+                    if ($state->phase_running) {
+                        $state->phase_elapsed_ms += Mas::nonNegativeDelta($state->phase_started_at_ms, $now);
+                        $state->phase_started_at_ms = 0;
+                        $state->phase_running = false;
+                        $state->version += 1;
+                    }
+                    break;
+
+                case 'resume_phase':
+                    if ($state->phase === 'main') {
+                        throw new ValidationAppError('مرحلهٔ فرعی فعالی برای ازسرگیری وجود ندارد.');
+                    }
+                    if ($state->phase_limit_seconds > 0 && $state->phase_elapsed_ms >= $state->phase_limit_seconds * 1000) {
+                        throw new ValidationAppError('زمان این مرحله به پایان رسیده است.');
+                    }
+                    if (! $state->phase_running) {
+                        $state->phase_running = true;
+                        $state->phase_started_at_ms = $now;
+                        $state->version += 1;
+                    }
+                    break;
+
+                case 'end_phase':
+                    $this->resetPhase($state);
                     $state->version += 1;
                     break;
 
@@ -463,5 +602,13 @@ class TimerService
 
             return $this->getSnapshot($room, $now);
         });
+
+        $this->realtime->publish("room:{$room->id}", 'timer.changed', [
+            'room_id' => $room->id,
+            'version' => $snapshot['version'],
+            'action' => $action,
+        ]);
+
+        return $snapshot;
     }
 }

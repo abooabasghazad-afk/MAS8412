@@ -1,0 +1,127 @@
+# ── MAS v2 — Laravel 12 + PostgreSQL + Redis + Node WebSocket/WebRTC ─────
+# اجرا:  docker compose up -d --build
+# سپس:  http://localhost:8080
+# ساخت مدیر:  docker compose exec app php artisan mas:create-admin USERNAME
+# سرور TURN اختیاری (پس از تنظیم deploy/coturn/turnserver.conf):
+#   docker compose --profile turn up -d
+name: mas
+
+x-app-env: &app-env
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: "${APP_URL:-http://localhost:8080}"
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_DATABASE: mas
+  DB_USERNAME: mas
+  DB_PASSWORD: "${DB_PASSWORD:-mas-change-me}"
+  CACHE_STORE: redis
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  MAS_ENV: production
+  MAS_SECRET_KEY: "${MAS_SECRET_KEY:-}"
+  MAS_STORAGE_BACKEND: "${MAS_STORAGE_BACKEND:-local}"
+  MAS_STORAGE_DIR: /var/www/html/storage/app/uploads
+  MAS_COOKIE_SECURE: "${MAS_COOKIE_SECURE:-false}"
+  MAS_PUBLIC_BASE_URL: "${MAS_PUBLIC_BASE_URL:-}"
+  # آدرس داخلی سرور سیگنالینگ از دید PHP (برای ارسال رویدادهای لحظه‌ای)
+  MAS_REALTIME_INTERNAL_URL: "http://signaling:8787"
+  MAS_REALTIME_SECRET: "${MAS_REALTIME_SECRET:-}"
+  MAS_REALTIME_WS_URL: "${MAS_REALTIME_WS_URL:-}"
+  MAS_STUN_URLS: "${MAS_STUN_URLS:-stun:stun.l.google.com:19302}"
+  MAS_TURN_URLS: "${MAS_TURN_URLS:-}"
+  MAS_TURN_SECRET: "${MAS_TURN_SECRET:-}"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mas
+      POSTGRES_USER: mas
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-mas-change-me}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mas -d mas"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment: *app-env
+    volumes:
+      - uploads:/var/www/html/storage/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  scheduler:
+    build: .
+    command: ["php", "artisan", "schedule:work"]
+    environment: *app-env
+    volumes:
+      - uploads:/var/www/html/storage/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+  # سرور اختصاصی WebSocket و سیگنالینگ WebRTC
+  signaling:
+    build: ./signaling-server
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      MAS_SECRET_KEY: "${MAS_SECRET_KEY:-}"
+      MAS_REALTIME_SECRET: "${MAS_REALTIME_SECRET:-}"
+      # وب‌هوک‌های داخلی از طریق Nginx به PHP-FPM می‌رسند
+      MAS_PHP_INTERNAL_URL: "http://web"
+      MAS_WS_ALLOWED_ORIGINS: "${MAS_WS_ALLOWED_ORIGINS:-}"
+    depends_on:
+      - web
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - app
+      - signaling
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    profiles: ["turn"]
+    network_mode: host
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+    volumes:
+      - ./deploy/coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:

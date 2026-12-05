@@ -39,6 +39,9 @@ class AuthenticateMas
 
         $request->attributes->set('mas_user', $user);
         $request->attributes->set('mas_session', $session);
+        if (! $request->attributes->get('mas_locale_explicit', false) && ! empty($user->locale)) {
+            app()->setLocale(\App\Support\Mas::normalizeLocale((string) $user->locale));
+        }
 
         return $next($request);
     }

@@ -16,6 +16,7 @@ class AuthSession extends Model
         'created_at_ms' => 'integer',
         'expires_at_ms' => 'integer',
         'last_seen_at_ms' => 'integer',
+        'user_id' => 'integer',
     ];
 
     public function user(): BelongsTo

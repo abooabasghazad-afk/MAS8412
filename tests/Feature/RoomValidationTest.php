@@ -41,11 +41,11 @@ class RoomValidationTest extends MasFeatureTestCase
         $this->nameSpeaker($auth, $roomId, $second['id'], 'سخنران دوم');
 
         // فایل اختصاصی سخنران دوم
-        $upload = $this->authed($auth)->call(
+        $upload = $this->authedUpload(
+            $auth,
             'POST',
             "/api/rooms/{$roomId}/files",
             ['upload_type' => 'speaker', 'speaker_id' => $second['id']],
-            [],
             ['file' => UploadedFile::fake()->createWithContent('notes.txt', 'یادداشت سخنران دوم')],
         );
         $upload->assertOk();

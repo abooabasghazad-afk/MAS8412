@@ -79,6 +79,12 @@ class PublicController extends Controller
             'elapsed_s' => intdiv($snapshot['elapsed_ms'], 1000),
             'overtime_s' => intdiv($snapshot['overtime_ms'], 1000),
             'limit_ms' => $snapshot['limit_ms'],
+            'soft_time_up' => $snapshot['soft_time_up'],
+            'phase' => $snapshot['phase'],
+            'phase_running' => $snapshot['phase_running'],
+            'phase_elapsed_s' => intdiv($snapshot['phase_elapsed_ms'], 1000),
+            'pending_hands' => $snapshot['pending_hand_raises'],
+            'screen_share' => [$room->screen_share_active, $room->screen_share_started_at_ms],
             'speaker_mode_enabled' => $room->speaker_mode_enabled,
             'speaker_uploads_enabled' => $room->speaker_uploads_enabled,
             'speakers' => $speakerRows,
@@ -180,6 +186,10 @@ class PublicController extends Controller
         );
         $emoji = trim((string) $request->input('emoji', 'heart'));
         $item = $this->reactions->addReaction($room->id, $emoji);
+        app(\App\Services\RealtimeService::class)->publish("room:{$room->id}", 'reaction.added', [
+            'reaction' => $item,
+            'totals' => $this->reactions->getTotals($room->id),
+        ]);
 
         return response()->json(['ok' => true, 'reaction' => $item]);
     }

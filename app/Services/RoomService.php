@@ -75,6 +75,8 @@ class RoomService
         public readonly Settings $settings,
         private readonly StorageBackend $storage,
         private readonly SecurityService $security,
+        private readonly QuotaService $quotas,
+        private readonly RealtimeService $realtime,
     ) {
     }
 
@@ -228,12 +230,15 @@ class RoomService
     }
 
     /** رفع B-05: ظرفیت خارج از بازه با خطای صریح رد می‌شود، نه clamp ساکت. */
-    public function validateCapacity(int $capacity): int
+    public function validateCapacity(int $capacity, ?User $owner = null): int
     {
-        $min = (int) $this->settings->get('min_room_capacity');
-        $max = (int) $this->settings->get('max_room_capacity');
+        $min = $this->quotas->minRoomCapacity();
+        $max = $this->quotas->maxRoomCapacity($owner);
         if ($capacity < $min || $capacity > $max) {
-            throw new ValidationAppError("ظرفیت اتاق باید بین {$min} تا {$max} نفر باشد.");
+            throw new ValidationAppError(
+                "ظرفیت اتاق باید بین {$min} تا {$max} نفر باشد.",
+                details: ['min' => $min, 'max' => $max],
+            );
         }
 
         return $capacity;
@@ -294,34 +299,52 @@ class RoomService
     /** @param array<string, mixed> $data */
     public function createRoom(User $owner, array $data, string $ip = ''): Room
     {
+        $userDefaults = is_array($owner->default_room_settings) ? $owner->default_room_settings : null;
+        $data = RoomModeService::applyCreateDefaults($data, $userDefaults);
+
         return DB::transaction(function () use ($owner, $data, $ip) {
             $lockedOwner = User::query()->where('id', $owner->id)->lockForUpdate()->firstOrFail();
             $roomsCount = Room::query()->where('owner_id', $lockedOwner->id)->count();
-            if ($roomsCount >= (int) $this->settings->get('max_rooms_per_user')) {
+            $maxRooms = $this->quotas->maxRoomsForUser($lockedOwner);
+            if ($roomsCount >= $maxRooms) {
                 throw new QuotaExceededError(
-                    'شما به سقف مجاز ساخت اتاق ('.$this->settings->get('max_rooms_per_user').' اتاق) رسیده‌اید.'
+                    "شما به سقف مجاز ساخت اتاق ({$maxRooms} اتاق) رسیده‌اید.",
+                    details: ['max_rooms' => $maxRooms],
                 );
             }
 
-            $capacity = $this->validateCapacity((int) ($data['capacity'] ?? 10));
+            $capacity = $this->validateCapacity((int) ($data['capacity'] ?? 10), $lockedOwner);
             $this->validateRoomText((string) $data['name'], (string) ($data['description'] ?? ''));
             $now = Mas::nowMs();
+            $locale = Mas::normalizeLocale(
+                (string) ($data['locale'] ?? $lockedOwner->locale ?? 'fa'),
+                'fa',
+            );
 
             $speakerMode = (bool) ($data['speaker_mode_enabled'] ?? false);
             $publicEnabled = (bool) ($data['public_enabled'] ?? false);
+            $rawTimingMode = $data['timing_mode'] ?? 'global';
+            $timingMode = in_array($rawTimingMode, ['global', 'individual'], true) ? $rawTimingMode : 'global';
+            $rawOrderMode = $data['order_mode'] ?? 'manual';
+            $orderMode = in_array($rawOrderMode, ['manual', 'alpha', 'age'], true) ? $rawOrderMode : 'manual';
 
             $room = Room::create([
                 'owner_id' => $lockedOwner->id,
-                'name' => Mas::normalizePersianText($data['name']),
+                'name' => Mas::normalizeText($data['name'], $locale),
                 'capacity' => $capacity,
-                'description' => Mas::normalizePersianText($data['description'] ?? ''),
+                'description' => Mas::normalizeText($data['description'] ?? '', $locale),
+                'room_mode' => (string) ($data['room_mode'] ?? 'custom'),
+                'mode_settings' => $data['mode_settings'] ?? RoomModeService::baseModeDefaults(),
+                'locale' => $locale,
+                'screen_share_enabled' => (bool) ($data['screen_share_enabled'] ?? true),
+                'speaker_screen_share_enabled' => $speakerMode && (bool) ($data['speaker_screen_share_enabled'] ?? true),
                 'recording_enabled' => (bool) ($data['recording_enabled'] ?? false) && ! $speakerMode,
                 'live_files_enabled' => (bool) ($data['live_files_enabled'] ?? false),
                 'speaker_mode_enabled' => $speakerMode,
                 'speaker_uploads_enabled' => $speakerMode && (bool) ($data['speaker_uploads_enabled'] ?? false),
-                'timing_mode' => in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global',
+                'timing_mode' => $timingMode,
                 'global_seconds' => max(10, min(86400, (int) ($data['global_seconds'] ?? 300))),
-                'order_mode' => in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual',
+                'order_mode' => $orderMode,
                 'storage_used_bytes' => 0,
                 'public_enabled' => $publicEnabled,
                 'public_token' => $publicEnabled ? $this->security->generatePublicToken() : null,
@@ -383,7 +406,7 @@ class RoomService
                 actorUsername: $lockedOwner->username,
                 targetType: 'room',
                 targetId: (string) $room->id,
-                detail: ['name' => $room->name, 'capacity' => $room->capacity],
+                detail: ['name' => $room->name, 'capacity' => $room->capacity, 'room_mode' => $room->room_mode],
                 ip: $ip,
             );
 
@@ -422,7 +445,9 @@ class RoomService
                     statusCode: 409,
                 );
             }
-            $recordingEnabled = (bool) ($data['recording_enabled'] ?? false);
+            $recordingEnabled = array_key_exists('recording_enabled', $data) && $data['recording_enabled'] !== null
+                ? (bool) $data['recording_enabled']
+                : (bool) $room->recording_enabled;
             if (! $recordingEnabled && ! $targetSpeakerMode && $hasActiveRecording(false)) {
                 throw new AppError(
                     'تا زمانی که ضبط فعال این اتاق تعیین تکلیف نشده، امکان غیرفعال کردن ضبط وجود ندارد.',
@@ -431,22 +456,87 @@ class RoomService
                 );
             }
 
-            $this->validateRoomText((string) $data['name'], (string) ($data['description'] ?? ''));
-            $capacity = $this->validateCapacity((int) $data['capacity']);
+            $newName = array_key_exists('name', $data) && $data['name'] !== null ? (string) $data['name'] : (string) $room->name;
+            $newDescription = array_key_exists('description', $data) && $data['description'] !== null
+                ? (string) $data['description']
+                : (string) $room->description;
+            $this->validateRoomText($newName, $newDescription);
+            $ownerForQuota = User::query()->find($room->owner_id);
+            $capacity = $this->validateCapacity(
+                isset($data['capacity']) ? (int) $data['capacity'] : (int) $room->capacity,
+                $ownerForQuota,
+            );
             $now = Mas::nowMs();
+            $locale = isset($data['locale']) && $data['locale'] !== null && $data['locale'] !== ''
+                ? Mas::normalizeLocale((string) $data['locale'])
+                : Mas::normalizeLocale((string) ($room->locale ?: 'fa'));
 
-            $room->name = Mas::normalizePersianText($data['name']);
-            $room->description = Mas::normalizePersianText($data['description'] ?? '');
+            $previousMode = (string) ($room->room_mode ?: 'custom');
+            $targetMode = isset($data['room_mode']) && $data['room_mode'] !== null && $data['room_mode'] !== ''
+                ? RoomModeService::normalizeMode((string) $data['room_mode'])
+                : $previousMode;
+            $previousModeSettings = RoomModeService::modeSettings($room);
+            if ($targetMode !== $previousMode) {
+                $presetDefaults = RoomModeService::presets()[$targetMode]['mode_defaults'];
+                $incomingModeSettings = isset($data['mode_settings']) && is_array($data['mode_settings'])
+                    ? $data['mode_settings']
+                    : [];
+                $modeSettings = RoomModeService::sanitizeModeSettings(
+                    $targetMode,
+                    array_merge($presetDefaults, $incomingModeSettings),
+                );
+                // هنگام تعویض حالت در ویرایش، فقط کلیدهایی که کاربر صراحتاً نفرستاده از پیش‌تنظیم حالت تازه می‌آید.
+                foreach (RoomModeService::presets()[$targetMode]['room_defaults'] as $presetKey => $presetVal) {
+                    if (! array_key_exists($presetKey, $data) || $data[$presetKey] === null) {
+                        $data[$presetKey] = $presetVal;
+                    }
+                }
+            } else {
+                $incomingModeSettings = isset($data['mode_settings']) && is_array($data['mode_settings'])
+                    ? $data['mode_settings']
+                    : [];
+                $modeSettings = RoomModeService::sanitizeModeSettings(
+                    $targetMode,
+                    array_merge($previousModeSettings, $incomingModeSettings),
+                );
+            }
+
+            $room->name = Mas::normalizeText($newName, $locale);
+            $room->description = Mas::normalizeText($newDescription, $locale);
+            $room->locale = $locale;
+            $room->room_mode = $targetMode;
+            $room->mode_settings = $modeSettings;
+            $room->screen_share_enabled = isset($data['screen_share_enabled'])
+                ? (bool) $data['screen_share_enabled']
+                : (bool) $room->screen_share_enabled;
+            $room->speaker_screen_share_enabled = $targetSpeakerMode && (
+                isset($data['speaker_screen_share_enabled'])
+                    ? (bool) $data['speaker_screen_share_enabled']
+                    : (bool) $room->speaker_screen_share_enabled
+            );
+            if (! $room->screen_share_enabled && $room->screen_share_active) {
+                $room->screen_share_active = false;
+                $room->screen_share_owner_type = '';
+                $room->screen_share_speaker_id = null;
+                $room->screen_share_with_audio = false;
+                $room->screen_share_started_at_ms = 0;
+            }
             // در حالت سخنران ضبط روی دستگاه خود سخنران است؛ ضبط دوم روی دستگاه مالک هرگز شروع نمی‌شود.
             $room->recording_enabled = $recordingEnabled && ! $targetSpeakerMode;
-            $room->live_files_enabled = (bool) ($data['live_files_enabled'] ?? false);
+            $room->live_files_enabled = isset($data['live_files_enabled'])
+                ? (bool) $data['live_files_enabled']
+                : (bool) $room->live_files_enabled;
             $room->speaker_mode_enabled = $targetSpeakerMode;
             if (($data['speaker_uploads_enabled'] ?? null) !== null) {
-                $room->speaker_uploads_enabled = (bool) $data['speaker_uploads_enabled'];
+                $room->speaker_uploads_enabled = $targetSpeakerMode && (bool) $data['speaker_uploads_enabled'];
             }
-            $room->timing_mode = in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global';
-            $room->global_seconds = max(10, min(86400, (int) ($data['global_seconds'] ?? 300)));
-            $room->order_mode = in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual';
+            $room->timing_mode = in_array($data['timing_mode'] ?? $room->timing_mode, ['global', 'individual'], true)
+                ? $data['timing_mode'] ?? $room->timing_mode
+                : 'global';
+            $room->global_seconds = max(10, min(86400, (int) ($data['global_seconds'] ?? $room->global_seconds)));
+            $room->order_mode = in_array($data['order_mode'] ?? $room->order_mode, ['manual', 'alpha', 'age'], true)
+                ? $data['order_mode'] ?? $room->order_mode
+                : 'manual';
 
             $speakers = $room->speakers()->get()->all();
             if ($targetSpeakerMode) {
@@ -461,7 +551,16 @@ class RoomService
                 }
             }
 
-            $publicEnabled = (bool) ($data['public_enabled'] ?? false);
+            $publicEnabled = isset($data['public_enabled'])
+                ? (bool) $data['public_enabled']
+                : (bool) $room->public_enabled;
+            if (! $publicEnabled && $room->screen_share_active) {
+                $room->screen_share_active = false;
+                $room->screen_share_owner_type = '';
+                $room->screen_share_speaker_id = null;
+                $room->screen_share_with_audio = false;
+                $room->screen_share_started_at_ms = 0;
+            }
             if ($publicEnabled && ! $room->public_token) {
                 $room->public_token = $this->security->generatePublicToken();
                 $room->public_token_created_at_ms = $now;
@@ -590,9 +689,17 @@ class RoomService
 
             self::applyRoomSpeakerOrder($room);
 
+            if ($room->timing_mode === 'global' || ($targetMode === 'election' && ! empty($modeSettings['equal_time']))) {
+                Speaker::query()->where('room_id', $room->id)->update([
+                    'speaking_seconds' => $room->global_seconds,
+                ]);
+            }
+
             $room->updated_at_ms = $now;
             $room->version += 1;
             $room->save();
+
+            $this->realtime->publish("room:{$room->id}", 'room.changed', ['room_id' => $room->id, 'version' => $room->version]);
 
             return $room;
         });
@@ -615,8 +722,14 @@ class RoomService
 
     public function deleteRoom(Room $roomParam, User $actor, string $ip = ''): void
     {
+        $roomId = $roomParam->id;
         DB::transaction(function () use ($roomParam, $actor, $ip) {
             $room = $this->lockRoom($roomParam->id);
+            $room->screen_share_active = false;
+            $room->screen_share_speaker_id = null;
+            $room->screen_share_owner_type = '';
+            $room->screen_share_started_at_ms = 0;
+            $room->save();
             foreach ($room->files()->get() as $f) {
                 CleanupQueue::enqueue($f->backend, $f->storage_key, 'room_deleted');
             }
@@ -643,6 +756,7 @@ class RoomService
             );
             $room->delete();
         });
+        $this->realtime->publish("room:{$roomId}", 'room.deleted', ['room_id' => $roomId]);
     }
 
     // ── فایل‌ها ───────────────────────────────────────────────
@@ -683,7 +797,7 @@ class RoomService
 
         // ذخیرهٔ جریانی با سقف سخت: به‌محض عبور از سقف، نوشتن متوقف و فایل موقت پاک می‌شود.
         try {
-            [$sizeBytes, $sha256] = $this->storage->saveStream($safeKey, $stream, $this->settings->maxUploadBytes());
+            [$sizeBytes, $sha256] = $this->storage->saveStream($safeKey, $stream, $this->quotas->maxUploadBytes());
         } catch (\Throwable $e) {
             try {
                 $this->storage->delete($safeKey);
@@ -704,7 +818,7 @@ class RoomService
                 ->where('room_id', $lockedRoom->id)
                 ->whereIn('status', $activeStatuses)
                 ->sum('bytes_received');
-            if ($lockedRoom->storage_used_bytes + $roomReserved + $sizeBytes > $this->settings->maxRoomStorageBytes()) {
+            if ($lockedRoom->storage_used_bytes + $roomReserved + $sizeBytes > $this->quotas->maxRoomStorageBytes($owner)) {
                 $this->deleteQuietly($safeKey);
                 throw new QuotaExceededError('فضای ذخیره‌سازی اختصاص داده شده به این اتاق برای این فایل کافی نیست.');
             }
@@ -717,7 +831,7 @@ class RoomService
                     ->whereIn('recording_sessions.status', $activeStatuses)
                     ->sum('recording_sessions.bytes_received');
             }
-            if ($owner && $owner->storage_used_bytes + $ownerReserved + $sizeBytes > $this->settings->maxUserStorageBytes()) {
+            if ($owner && $owner->storage_used_bytes + $ownerReserved + $sizeBytes > $this->quotas->maxUserStorageBytes($owner)) {
                 $this->deleteQuietly($safeKey);
                 throw new QuotaExceededError('سقف کل فضای حساب کاربری شما با احتساب ضبط‌های در حال دریافت کافی نیست.');
             }

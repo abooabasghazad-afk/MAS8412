@@ -23,6 +23,11 @@ class User extends Model
         'updated_at_ms' => 'integer',
         'last_login_at_ms' => 'integer',
         'version' => 'integer',
+        'preferences' => 'array',
+        'default_room_settings' => 'array',
+        'max_rooms_override' => 'integer',
+        'max_storage_mb_override' => 'integer',
+        'max_room_capacity_override' => 'integer',
     ];
 
     public function rooms(): HasMany
@@ -33,5 +38,10 @@ class User extends Model
     public function sessions(): HasMany
     {
         return $this->hasMany(AuthSession::class, 'user_id');
+    }
+
+    public function supportThreads(): HasMany
+    {
+        return $this->hasMany(SupportThread::class, 'user_id');
     }
 }

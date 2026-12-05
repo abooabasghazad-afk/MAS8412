@@ -69,6 +69,7 @@ class AuthController extends Controller
             calendar: $data['calendar'] ?? 'jalali',
             ip: $ip,
             userAgent: $userAgent,
+            locale: (string) ($data['locale'] ?? app()->getLocale()),
         );
         // کد بازیابی فقط یک‌بار در پاسخ ثبت‌نام نمایش داده می‌شود؛ فقط هش آن در DB می‌ماند.
         $recoveryCode = $this->authService->issueRecoveryCode($user, ip: $ip, userAgent: $userAgent);
@@ -140,6 +141,7 @@ class AuthController extends Controller
             job: $data['job'] ?? '',
             timezone: $data['timezone'] ?? '',
             calendar: $data['calendar'] ?? '',
+            locale: $data['locale'] ?? null,
         );
 
         return response()->json(['ok' => true, 'user' => MasPresenter::user($user)]);

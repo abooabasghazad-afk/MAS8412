@@ -1,2 +1,6 @@
-# طبق درخواست صریح کاربر، تمام فایل‌های سایت بدون استثنا آپلود می‌شوند.
-# هیچ الگویی در این فایل نادیده گرفته نمی‌شود.
+/signaling-server/node_modules/
+/signaling-server/.env
+/frontend/node_modules/
+/frontend/dist/
+.phpunit.result.cache
+/storage/logs/*.log

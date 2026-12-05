@@ -19,11 +19,11 @@ class RecordingFlowTest extends MasFeatureTestCase
 
     private function uploadChunk(array $auth, int $roomId, int $sessionId, int $seq, string $bytes)
     {
-        return $this->authed($auth)->call(
+        return $this->authedUpload(
+            $auth,
             'POST',
             "/api/rooms/{$roomId}/recording/chunk",
             ['session_id' => $sessionId, 'seq' => $seq],
-            [],
             ['chunk' => UploadedFile::fake()->createWithContent("chunk-{$seq}.webm", $bytes)],
         );
     }

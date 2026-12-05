@@ -88,10 +88,11 @@ class SpeakerAccessController extends Controller
 
     public function heartbeat(SpeakerHeartbeatRequest $request, string $token): JsonResponse
     {
-        [, $speaker] = $this->context($request);
+        [$room, $speaker] = $this->context($request);
         $status = $this->speakerAccess->heartbeat(
             $speaker,
             (bool) ($request->validated()['microphone_ready'] ?? false),
+            $room,
         );
 
         return response()->json(['ok' => true, 'presence_status' => $status]);

@@ -95,6 +95,23 @@ return [
     // اتاق عمومی
     'public_state_max_age_seconds' => (int) env('MAS_PUBLIC_STATE_MAX_AGE_SECONDS', 2),
 
+    // سرور لحظه‌ای اختصاصی (WebSocket) و اشتراک صفحه‌نمایش WebRTC
+    // اگر MAS_REALTIME_WS_URL خالی باشد، فرانت‌اند از مسیر هم‌دامنه /ws استفاده می‌کند.
+    'realtime_ws_public_url' => env('MAS_REALTIME_WS_URL', ''),
+    // آدرس داخلی سرور WebSocket برای اعلان رویدادهای PHP؛ خالی یعنی ارسال رویداد غیرفعال.
+    'realtime_internal_url' => env('MAS_REALTIME_INTERNAL_URL', 'http://127.0.0.1:8787'),
+    'realtime_secret' => env('MAS_REALTIME_SECRET', ''),
+    'realtime_ticket_ttl_seconds' => (int) env('MAS_REALTIME_TICKET_TTL_SECONDS', 120),
+    'realtime_share_ticket_ttl_seconds' => (int) env('MAS_REALTIME_SHARE_TICKET_TTL_SECONDS', 7200),
+    'stun_urls' => env('MAS_STUN_URLS', 'stun:stun.l.google.com:19302'),
+    'turn_urls' => env('MAS_TURN_URLS', ''),
+    'turn_username' => env('MAS_TURN_USERNAME', ''),
+    'turn_credential' => env('MAS_TURN_CREDENTIAL', ''),
+    // برای coturn با use-auth-secret: اعتبارنامهٔ موقت HMAC-SHA1 به‌جای رمز ثابت ساخته می‌شود.
+    'turn_secret' => env('MAS_TURN_SECRET', ''),
+    'turn_user_prefix' => env('MAS_TURN_USER_PREFIX', 'mas'),
+    'turn_ttl_seconds' => (int) env('MAS_TURN_TTL_SECONDS', 3600),
+
     // نگهداری پس‌زمینه
     'maintenance_enabled' => (bool) env('MAS_MAINTENANCE_ENABLED', true),
     'maintenance_interval_seconds' => (int) env('MAS_MAINTENANCE_INTERVAL_SECONDS', 300),

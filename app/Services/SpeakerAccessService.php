@@ -75,6 +75,7 @@ class SpeakerAccessService
                 $speaker->presence_status = 'offline';
                 $speaker->updated_at_ms = $now;
                 $speaker->save();
+                $this->stopSpeakerShareIfActive($room, $speaker);
 
                 return null;
             }
@@ -83,9 +84,14 @@ class SpeakerAccessService
         });
     }
 
-    public function heartbeat(Speaker $speaker, bool $microphoneReady): string
+    public function heartbeat(Speaker $speaker, bool $microphoneReady, ?Room $room = null): string
     {
         $now = Mas::nowMs();
+        if ($room && RoomModeService::setting($room, 'attendance_enabled', false)
+            && $speaker->presence_status !== 'offline' && $speaker->presence_last_seen_at_ms > 0) {
+            $delta = min(30000, max(0, $now - (int) $speaker->presence_last_seen_at_ms));
+            $speaker->attendance_ms = (int) $speaker->attendance_ms + $delta;
+        }
         $speaker->presence_status = $microphoneReady ? 'ready' : 'connected';
         $speaker->presence_last_seen_at_ms = $now;
         $speaker->updated_at_ms = $now;
@@ -96,9 +102,32 @@ class SpeakerAccessService
 
     public function leave(Speaker $speaker): void
     {
-        $speaker->speaker_session_hash = null;
-        $speaker->presence_status = 'offline';
-        $speaker->updated_at_ms = Mas::nowMs();
-        $speaker->save();
+        DB::transaction(function () use ($speaker) {
+            $room = Room::query()->where('id', $speaker->room_id)->lockForUpdate()->first();
+            $speaker->speaker_session_hash = null;
+            $speaker->presence_status = 'offline';
+            $speaker->updated_at_ms = Mas::nowMs();
+            $speaker->save();
+            if ($room) {
+                $this->stopSpeakerShareIfActive($room, $speaker);
+            }
+        });
+    }
+
+    private function stopSpeakerShareIfActive(Room $room, Speaker $speaker): void
+    {
+        if ($room->screen_share_active && $room->screen_share_owner_type === 'speaker'
+            && (int) $room->screen_share_speaker_id === (int) $speaker->id) {
+            $room->screen_share_active = false;
+            $room->screen_share_owner_type = '';
+            $room->screen_share_speaker_id = null;
+            $room->screen_share_with_audio = false;
+            $room->screen_share_started_at_ms = 0;
+            $room->save();
+            app(RealtimeService::class)->publish("room:{$room->id}", 'screen_share.state', [
+                'active' => false,
+                'enabled' => (bool) $room->screen_share_enabled,
+            ]);
+        }
     }
 }

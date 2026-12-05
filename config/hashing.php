@@ -8,7 +8,7 @@
 */
 
 return [
-    'driver' => 'argon2id',
+    'driver' => env('HASH_DRIVER', 'argon2id'),
 
     'bcrypt' => [
         'rounds' => (int) env('BCRYPT_ROUNDS', 12),

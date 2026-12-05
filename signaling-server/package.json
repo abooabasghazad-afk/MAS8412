@@ -1,0 +1,19 @@
+{
+  "name": "mas-signaling-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Dedicated WebSocket realtime & WebRTC screen-share signaling server for MAS",
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js test/*.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

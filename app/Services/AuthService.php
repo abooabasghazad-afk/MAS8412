@@ -20,6 +20,7 @@ class AuthService
     public function __construct(
         private readonly Settings $settings,
         private readonly SecurityService $security,
+        private readonly SiteSettings $siteSettings,
     ) {
     }
 
@@ -38,7 +39,17 @@ class AuthService
         string $calendar = 'jalali',
         string $ip = '',
         string $userAgent = '',
+        string $locale = '',
     ): User {
+        if (! $this->siteSettings->registrationEnabled()) {
+            throw new \App\Exceptions\ForbiddenError(
+                'ثبت‌نام کاربر جدید موقتاً توسط مدیر سایت غیرفعال است.',
+                code: 'REGISTRATION_DISABLED',
+            );
+        }
+        $resolvedLocale = $locale !== ''
+            ? Mas::normalizeLocale($locale, $this->siteSettings->defaultLocale())
+            : $this->siteSettings->defaultLocale();
         if ($ip !== '') {
             RateLimiter::checkAndIncrement(
                 "register:ip:{$ip}",
@@ -68,7 +79,9 @@ class AuthService
             'role' => 'user', // ثبت‌نام عمومی هرگز مدیر نمی‌سازد؛ مدیر با دستور mas:create-admin ساخته می‌شود.
             'is_active' => true,
             'timezone' => $timezone !== '' ? $timezone : 'Asia/Tehran',
-            'calendar' => $calendar !== '' ? $calendar : 'jalali',
+            'calendar' => $calendar !== '' ? $calendar : ($resolvedLocale === 'fa' ? 'jalali' : 'gregorian'),
+            'locale' => $resolvedLocale,
+            'number_format' => $resolvedLocale === 'en' ? 'latin' : 'persian',
             'storage_used_bytes' => 0,
             'failed_login_count' => 0,
             'locked_until_ms' => 0,
@@ -380,20 +393,48 @@ class AuthService
         string $job,
         string $timezone,
         string $calendar,
+        ?string $locale = null,
     ): User {
-        $user->account_name = Mas::normalizePersianText($accountName);
+        $userLocale = $locale !== null
+            ? Mas::normalizeLocale($locale, (string) ($user->locale ?: 'fa'))
+            : Mas::normalizeLocale((string) ($user->locale ?: 'fa'));
+        $user->account_name = Mas::normalizeText($accountName, $userLocale);
         $user->age = $age;
-        $user->job = Mas::normalizePersianText($job);
-        if ($timezone !== '') {
+        $user->job = Mas::normalizeText($job, $userLocale);
+        if ($timezone !== '' && in_array($timezone, timezone_identifiers_list(), true)) {
             $user->timezone = $timezone;
         }
-        if (in_array($calendar, ['jalali', 'gregorian'], true)) {
+        if (in_array($calendar, ['jalali', 'gregorian', 'hijri'], true)) {
             $user->calendar = $calendar;
+        }
+        if ($locale !== null) {
+            $user->locale = $userLocale;
         }
         $user->profile_completed = true;
         $user->updated_at_ms = Mas::nowMs();
         $user->save();
 
         return $user;
+    }
+
+    public function revokeOtherSessions(User $user, string $currentRawToken): int
+    {
+        $query = AuthSession::query()->where('user_id', $user->id);
+        if ($currentRawToken !== '') {
+            $query->where('token_hash', '!=', $this->security->hashToken($currentRawToken));
+        }
+        $deleted = $query->delete();
+
+        AuditLogger::log(
+            'sessions_revoked_others',
+            actorUserId: $user->id,
+            actorUsername: $user->username,
+            severity: 'warning',
+            targetType: 'user',
+            targetId: (string) $user->id,
+            detail: ['revoked_count' => $deleted],
+        );
+
+        return $deleted;
     }
 }

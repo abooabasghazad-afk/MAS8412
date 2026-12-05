@@ -25,8 +25,10 @@ class SpeakerService
         ?int $age = null,
         string $description = '',
         ?int $speakingSeconds = null,
+        ?string $side = null,
+        ?string $slogan = null,
     ): Speaker {
-        return DB::transaction(function () use ($roomParam, $name, $gender, $age, $description, $speakingSeconds) {
+        return DB::transaction(function () use ($roomParam, $name, $gender, $age, $description, $speakingSeconds, $side, $slogan) {
             $room = Room::query()->where('id', $roomParam->id)->lockForUpdate()->firstOrFail();
             $count = Speaker::query()->where('room_id', $room->id)->count();
             if ($count >= $room->capacity) {
@@ -34,18 +36,24 @@ class SpeakerService
                     "ظرفیت اتاق ({$room->capacity} نفر) پر است. برای افزودن سخنران، ابتدا ظرفیت اتاق را افزایش دهید."
                 );
             }
-            $secs = ($room->timing_mode === 'individual' && $speakingSeconds)
+            $modeSettings = RoomModeService::modeSettings($room);
+            $allowIndividualTime = $room->timing_mode === 'individual'
+                && ! ($room->room_mode === 'election' && ! empty($modeSettings['equal_time']));
+            $secs = ($allowIndividualTime && $speakingSeconds)
                 ? $speakingSeconds
                 : $room->global_seconds;
             $now = Mas::nowMs();
+            $locale = Mas::normalizeLocale((string) ($room->locale ?: 'fa'));
 
             $speaker = Speaker::create([
                 'room_id' => $room->id,
                 'order_index' => $count,
-                'name' => Mas::normalizePersianText($name),
+                'name' => Mas::normalizeText($name, $locale),
                 'gender' => $gender,
                 'age' => $age,
-                'description' => Mas::normalizePersianText($description),
+                'description' => Mas::normalizeText($description, $locale),
+                'side' => $side !== null ? RoomModeService::normalizeSide($side) : '',
+                'slogan' => $slogan !== null ? mb_substr(Mas::normalizeText($slogan, $locale), 0, 255) : '',
                 'speaking_seconds' => $secs,
                 'is_finished' => false,
                 'finished_at_ms' => 0,
@@ -73,19 +81,32 @@ class SpeakerService
         ?int $age = null,
         string $description = '',
         ?int $speakingSeconds = null,
+        ?string $side = null,
+        ?string $slogan = null,
     ): Speaker {
-        return DB::transaction(function () use ($speakerParam, $name, $gender, $age, $description, $speakingSeconds) {
+        return DB::transaction(function () use ($speakerParam, $name, $gender, $age, $description, $speakingSeconds, $side, $slogan) {
             $room = Room::query()->where('id', $speakerParam->room_id)->lockForUpdate()->firstOrFail();
             $speaker = Speaker::query()
                 ->where('id', $speakerParam->id)->where('room_id', $room->id)
                 ->firstOrFail();
 
-            $speaker->name = Mas::normalizePersianText($name);
+            $locale = Mas::normalizeLocale((string) ($room->locale ?: 'fa'));
+            $modeSettings = RoomModeService::modeSettings($room);
+            $speaker->name = Mas::normalizeText($name, $locale);
             $speaker->gender = $gender;
             $speaker->age = $age;
-            $speaker->description = Mas::normalizePersianText($description);
+            $speaker->description = Mas::normalizeText($description, $locale);
+            if ($side !== null) {
+                $speaker->side = RoomModeService::normalizeSide($side);
+            }
+            if ($slogan !== null) {
+                $speaker->slogan = mb_substr(Mas::normalizeText($slogan, $locale), 0, 255);
+            }
             if ($room->timing_mode === 'individual' && $speakingSeconds) {
                 $speaker->speaking_seconds = $speakingSeconds;
+            }
+            if ($room->timing_mode === 'global' || ($room->room_mode === 'election' && ! empty($modeSettings['equal_time']))) {
+                $speaker->speaking_seconds = $room->global_seconds;
             }
             // ویرایش نام به‌معنای جایگزینی سخنران نیست: وضعیت پایان و زمان انباشته حفظ می‌شود.
             $speaker->updated_at_ms = Mas::nowMs();

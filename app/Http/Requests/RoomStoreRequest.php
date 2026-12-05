@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Services\RoomModeService;
 use App\Support\Mas;
 use Illuminate\Validation\Rule;
 
@@ -9,9 +10,14 @@ class RoomStoreRequest extends MasFormRequest
 {
     protected function prepareForValidation(): void
     {
+        $user = $this->attributes->get('mas_user');
+        $locale = Mas::normalizeLocale(
+            (string) ($this->input('locale') ?: ($user->locale ?? app()->getLocale())),
+            'fa',
+        );
         $this->merge([
-            'name' => Mas::normalizePersianText((string) $this->input('name', '')),
-            'description' => Mas::normalizePersianText((string) $this->input('description', '')),
+            'name' => Mas::normalizeText((string) $this->input('name', ''), $locale),
+            'description' => Mas::normalizeText((string) $this->input('description', ''), $locale),
         ]);
     }
 
@@ -30,6 +36,11 @@ class RoomStoreRequest extends MasFormRequest
             'global_seconds' => ['nullable', 'integer', 'min:10', 'max:86400'],
             'order_mode' => ['nullable', Rule::in(['manual', 'alpha', 'age'])],
             'public_enabled' => ['nullable', 'boolean'],
+            'room_mode' => ['nullable', Rule::in(RoomModeService::MODES)],
+            'mode_settings' => ['nullable', 'array'],
+            'locale' => ['nullable', Rule::in(Mas::SUPPORTED_LOCALES)],
+            'screen_share_enabled' => ['nullable', 'boolean'],
+            'speaker_screen_share_enabled' => ['nullable', 'boolean'],
         ];
     }
 }

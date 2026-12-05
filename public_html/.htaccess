@@ -10,6 +10,16 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # پروکسی اختیاری WebSocket (/ws) به سرور Node سیگنالینگ روی همان سرور (اگر mod_proxy_wstunnel فعال باشد).
+    # در صورتی که اپ Node روی پورت دیگری اجرا می‌شود، پورت زیر را تغییر دهید یا MAS_REALTIME_WS_URL را تنظیم کنید.
+    <IfModule mod_proxy.c>
+        <IfModule mod_proxy_wstunnel.c>
+            RewriteCond %{HTTP:Upgrade} =websocket [NC]
+            RewriteCond %{HTTP:Connection} upgrade [NC]
+            RewriteRule ^ws/?$ "http://127.0.0.1:8787/ws" [P,L]
+        </IfModule>
+    </IfModule>
+
     # مسیرهای API و سلامت -> Laravel (index.php)
     RewriteRule ^api(/.*)?$ index.php [L]
     RewriteRule ^(health|ready)$ index.php [L]
