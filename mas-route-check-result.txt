@@ -1,0 +1,5 @@
+BOOTSTRAP OK
+BASE PATH: /home/mastim
+ROUTES:
+GET|HEAD health App\Http\Controllers\Api\HealthController@health
+GET|HEAD ready App\Http\Controllers\Api\HealthController@ready
