@@ -14,6 +14,8 @@ import { PlayPage } from './pages/PlayPage';
 import { PublicRoomPage } from './pages/PublicRoomPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { SupportPage } from './pages/SupportPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { PreferencesProvider } from './i18n/preferences';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({
   children,
@@ -71,6 +73,7 @@ export const AppContent: React.FC = () => {
                   <Route path="/register" element={<RegisterPage />} />
                   <Route path="/recover" element={<RecoverPasswordPage />} />
 
+                  <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
                   <Route path="/support" element={<ProtectedRoute><SupportPage /></ProtectedRoute>} />
 
                   <Route
@@ -141,11 +144,13 @@ export const AppContent: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
+      <PreferencesProvider>
       <ThemeProvider>
         <AuthProvider>
           <AppContent />
         </AuthProvider>
       </ThemeProvider>
+      </PreferencesProvider>
     </BrowserRouter>
   );
 };

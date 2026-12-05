@@ -9,6 +9,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Modal } from '../components/Modal';
 import { QrModal } from '../components/QrModal';
 import { alertManager } from '../utils/alerts';
+import { ScreenShare } from '../components/ScreenShare';
 
 export const PlayPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -406,7 +407,7 @@ export const PlayPage: React.FC = () => {
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-slate-900 text-white flex flex-col justify-between">
       {/* نوار بالایی هدر اتاق پخش */}
-      <div className="px-6 py-4 bg-slate-950/60 backdrop-blur-md border-b border-slate-800 flex items-center justify-between">
+      <div className="px-6 py-4 bg-slate-950/60 backdrop-blur-md border-b border-slate-800 flex flex-wrap gap-3 items-center justify-between">
         <div className="flex items-center gap-4">
           <Link to={`/rooms/${id}`} className="text-xs font-bold text-slate-400 hover:text-white transition-colors">
             ✕ خروج از پخش
@@ -415,7 +416,7 @@ export const PlayPage: React.FC = () => {
           <h1 className="text-base font-black text-slate-100">{roomName}</h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* دانلود گزارش رسمی PDF رویداد */}
           <a
             href={`/api/rooms/${id}/report/pdf`}
@@ -475,6 +476,8 @@ export const PlayPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {publicToken && <ScreenShare endpoint={`/api/rooms/${id}/screen-share/token`} canPublish />}
 
       {/* بخش اصلی استیج سخنران و تایمر */}
       <div className="max-w-4xl mx-auto w-full px-4 py-8 flex flex-col items-center justify-center text-center space-y-6">

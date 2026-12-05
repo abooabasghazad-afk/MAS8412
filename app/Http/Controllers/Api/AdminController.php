@@ -8,6 +8,8 @@ use App\Models\AuditLog;
 use App\Presenters\MasPresenter;
 use App\Services\AdminService;
 use App\Services\SecurityService;
+use App\Services\RoomService;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -76,4 +78,31 @@ class AdminController extends Controller
             'message' => 'وضعیت کاربر به‌روزرسانی شد.',
         ]);
     }
+    public function role(Request $request, int $userId): JsonResponse
+    {
+        $data = $request->all();
+        if (Validator::make($data, ['role' => ['required', 'in:user,admin']])->fails()) {
+            throw new ValidationAppError('نقش نامعتبر است.');
+        }
+        AdminService::changeRole($userId, $data['role'], $request->attributes->get('mas_user'), $this->security->extractClientIp($request));
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function deleteUser(Request $request, int $userId, RoomService $rooms): JsonResponse
+    {
+        AdminService::deleteUser($userId, $request->attributes->get('mas_user'), $rooms, $this->security->extractClientIp($request));
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function deleteRoom(Request $request, int $roomId, RoomService $rooms): JsonResponse
+    {
+        $actor = $request->attributes->get('mas_user');
+        $room = $rooms->getRoomForUser($roomId, $actor);
+        $rooms->deleteRoom($room, $actor, $this->security->extractClientIp($request));
+
+        return response()->json(['ok' => true]);
+    }
+
 }

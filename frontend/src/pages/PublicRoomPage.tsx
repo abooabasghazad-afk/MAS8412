@@ -1,3 +1,4 @@
+import { ScreenShare } from '../components/ScreenShare';
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../api/client';
@@ -510,7 +511,7 @@ export const PublicRoomPage: React.FC = () => {
       <FloatingReactions reactions={recentReactions} />
 
       {/* سربرگ تماشاگر */}
-      <header className="px-6 py-4 bg-slate-950/70 backdrop-blur-md border-b border-slate-800 flex items-center justify-between sticky top-0 z-30">
+      <header className="px-6 py-4 bg-slate-950/70 backdrop-blur-md border-b border-slate-800 flex flex-wrap gap-3 items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <span className="w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-lg shadow-md shadow-blue-600/30">
             مـاس
@@ -557,6 +558,14 @@ export const PublicRoomPage: React.FC = () => {
           </button>
         </div>
       </header>
+
+      {token && <ScreenShare
+        key={speakerSession?.sessionToken || 'viewer'}
+        endpoint={speakerSession ? `/api/public/${token}/speaker/screen-share/token` : `/api/public/${token}/screen-share/token`}
+        authorization={speakerSession?.sessionToken}
+        canPublish={Boolean(speakerSession)}
+      />}
+
 
       {/* بخش نمایش اصلی یا نمایش ترکیبی با فایل زنده (Inline Presentation View) */}
       <main className="max-w-6xl mx-auto w-full px-4 py-8 flex flex-col items-center justify-center text-center space-y-6 flex-1">

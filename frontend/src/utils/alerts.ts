@@ -1,3 +1,5 @@
+import { readPreferences } from '../i18n/preferences';
+
 /**
  * توابع هشدار صوتی و ویبره هنگام اتمام زمان سخنران یا ورود به زمان اضافه.
  * از Web Audio API و navigator.vibrate استاندارد استفاده می‌کند بدون نیاز به هیچ فایل خارجی.
@@ -32,8 +34,9 @@ class SoundAlertManager {
 
   public playTimeUpBeep() {
     try {
+      if (!readPreferences().sound) throw new Error('Sound disabled');
       this.initCtx();
-      if (!this.audioCtx) return;
+      if (!this.audioCtx) throw new Error('Audio unavailable');
 
       const ctx = this.audioCtx;
       const osc = ctx.createOscillator();
@@ -59,7 +62,7 @@ class SoundAlertManager {
 
     // ویبره روی دستگاه‌های همراه پشتیبانی‌کننده
     try {
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      if (readPreferences().vibration && typeof navigator !== 'undefined' && 'vibrate' in navigator) {
         navigator.vibrate([200, 100, 200]);
       }
     } catch {

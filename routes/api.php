@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\SpeakerController;
 use App\Http\Controllers\Api\SpeakerImportController;
 use App\Http\Controllers\Api\TimerController;
 use App\Http\Controllers\Api\SupportController;
+use App\Http\Controllers\Api\ScreenShareController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -60,6 +61,8 @@ Route::middleware('mas.auth')->prefix('rooms')->group(function (): void {
     Route::post('/{roomId}/speakers/{speakerId}/unfreeze', [SpeakerController::class, 'unfreeze']);
     Route::post('/{roomId}/reset-all', [SpeakerController::class, 'resetAll']);
 
+    Route::post('/{roomId}/screen-share/token', [ScreenShareController::class, 'owner']);
+
     Route::get('/{roomId}/timer/state', [TimerController::class, 'state']);
     Route::post('/{roomId}/timer/action', [TimerController::class, 'action']);
 
@@ -72,6 +75,7 @@ Route::middleware('mas.auth')->prefix('rooms')->group(function (): void {
 // ── نمای عمومی تماشاگران ─────────────────────────────────────────────────
 Route::prefix('public/{token}')->group(function (): void {
     Route::get('/state', [PublicController::class, 'state']);
+    Route::post('/screen-share/token', [ScreenShareController::class, 'viewer']);
     Route::get('/files/{fileId}', [PublicController::class, 'file']);
     Route::get('/qr', [PublicController::class, 'qr']);
     Route::post('/reactions', [PublicController::class, 'sendReaction']);
@@ -81,6 +85,7 @@ Route::prefix('public/{token}')->group(function (): void {
     // ── دستگاه سخنران (ورود با کد ۴کاراکتری) ──
     Route::post('/speaker/enter', [SpeakerAccessController::class, 'enter']);
     Route::middleware('mas.speaker')->prefix('speaker')->group(function (): void {
+        Route::post('/screen-share/token', [ScreenShareController::class, 'speaker']);
         Route::post('/heartbeat', [SpeakerAccessController::class, 'heartbeat']);
         Route::post('/leave', [SpeakerAccessController::class, 'leave']);
         Route::post('/recording/start', [SpeakerAccessController::class, 'recordingStart']);
@@ -104,6 +109,9 @@ Route::middleware(['mas.auth', 'mas.admin'])->prefix('admin')->group(function ()
     Route::get('/stats', [AdminController::class, 'stats']);
     Route::get('/users', [AdminController::class, 'users']);
     Route::post('/users/{userId}/toggle-active', [AdminController::class, 'toggleUserActive']);
+    Route::post('/users/{userId}/role', [AdminController::class, 'role']);
+    Route::delete('/users/{userId}', [AdminController::class, 'deleteUser']);
+    Route::delete('/rooms/{roomId}', [AdminController::class, 'deleteRoom']);
     Route::get('/rooms', [AdminController::class, 'rooms']);
     Route::get('/audit-logs', [AdminController::class, 'auditLogs']);
 });

@@ -35,7 +35,7 @@ class SecurityHeadersMiddleware
         } else {
             $csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                 ."img-src 'self' data: blob: https:; media-src 'self' blob: https:; "
-                ."connect-src 'self' blob: https:; font-src 'self' data:; frame-ancestors 'none';";
+                ."connect-src 'self' blob: https: wss:; font-src 'self' data:; frame-ancestors 'none';";
         }
         $response->headers->set('Content-Security-Policy', $csp);
 

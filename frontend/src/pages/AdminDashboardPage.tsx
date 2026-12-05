@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
+import { Link } from 'react-router-dom';
 import { AdminStats, AdminUser, AdminRoom, AuditLog } from '../types';
 import { formatBytes, formatDate } from '../utils/formatters';
 
 export const AdminDashboardPage: React.FC = () => {
+  const { user: currentUser } = useAuth();
+  const [search, setSearch] = useState('');
+  const [pages, setPages] = useState({ users: 0, rooms: 0, logs: 0 });
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [rooms, setRooms] = useState<AdminRoom[]>([]);
@@ -16,9 +21,9 @@ export const AdminDashboardPage: React.FC = () => {
     try {
       const [statsRes, usersRes, roomsRes, logsRes] = await Promise.all([
         api.get('/api/admin/stats'),
-        api.get('/api/admin/users'),
-        api.get('/api/admin/rooms'),
-        api.get('/api/admin/audit-logs'),
+        api.get(`/api/admin/users?limit=50&offset=${pages.users * 50}`),
+        api.get(`/api/admin/rooms?limit=50&offset=${pages.rooms * 50}`),
+        api.get(`/api/admin/audit-logs?limit=50&offset=${pages.logs * 50}`),
       ]);
       setStats(statsRes.stats);
       setUsers(usersRes.users || []);
@@ -33,7 +38,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   useEffect(() => {
     fetchAdminData();
-  }, []);
+  }, [pages.users, pages.rooms, pages.logs]);
 
   const handleToggleUser = async (userId: number) => {
     try {
@@ -42,6 +47,23 @@ export const AdminDashboardPage: React.FC = () => {
     } catch (err: any) {
       alert(err.message || 'خطا در تغییر وضعیت کاربر.');
     }
+  };
+
+  const changeRole = async (u: AdminUser) => {
+    const role = u.role === 'admin' ? 'user' : 'admin';
+    if (!confirm(`نقش ${u.username} به ${role === 'admin' ? 'مدیر' : 'کاربر'} تغییر کند؟`)) return;
+    try { await api.post(`/api/admin/users/${u.id}/role`, { role }); await fetchAdminData(); }
+    catch (err: any) { alert(err.message || 'تغییر نقش انجام نشد.'); }
+  };
+  const deleteUser = async (u: AdminUser) => {
+    if (!confirm(`حساب ${u.username} و همهٔ اتاق‌ها، فایل‌ها و پیام‌های پشتیبانی مرتبط حذف می‌شوند. این عملیات برگشت‌ناپذیر است. ادامه می‌دهید؟`)) return;
+    try { await api.delete(`/api/admin/users/${u.id}`); await fetchAdminData(); }
+    catch (err: any) { alert(err.message || 'حذف کاربر انجام نشد.'); }
+  };
+  const deleteRoom = async (r: AdminRoom) => {
+    if (!confirm(`اتاق «${r.name}» و فایل‌های آن حذف شوند؟ این عملیات برگشت‌ناپذیر است.`)) return;
+    try { await api.delete(`/api/admin/rooms/${r.id}`); await fetchAdminData(); }
+    catch (err: any) { alert(err.message || 'حذف اتاق انجام نشد.'); }
   };
 
   if (loading) {
@@ -110,6 +132,9 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
 
         <div className="p-6 overflow-x-auto">
+          {activeTab !== 'logs' && <label className="block mb-4 text-xs font-bold text-gray-700 dark:text-slate-300">جست‌وجو در ردیف‌های بارگذاری‌شده
+            <input value={search} onChange={(e) => setSearch(e.target.value)} className="block mt-2 w-full max-w-sm p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 dark:text-white" />
+          </label>}
           {activeTab === 'users' && (
             <table className="w-full text-right border-collapse text-sm">
               <thead>
@@ -125,7 +150,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50 dark:divide-slate-800/60">
-                {users.map((u) => (
+                {users.filter((u) => `${u.username} ${u.account_name}`.toLowerCase().includes(search.toLowerCase())).map((u) => (
                   <tr key={u.id} className="hover:bg-gray-50/50 dark:hover:bg-slate-800/40">
                     <td className="py-3 px-3 text-xs text-gray-400 dark:text-slate-500 font-mono">{u.id}</td>
                     <td className="py-3 px-3 font-bold text-gray-800 dark:text-slate-200" dir="ltr">
@@ -161,6 +186,10 @@ export const AdminDashboardPage: React.FC = () => {
                       >
                         {u.is_active ? 'مسدودسازی' : 'فعال‌سازی'}
                       </button>
+                      {u.id !== currentUser?.id && <>
+                        <button onClick={() => void changeRole(u)} className="text-xs font-bold px-2 py-1 text-blue-600">{u.role === 'admin' ? 'تنزل نقش' : 'مدیر کردن'}</button>
+                        <button onClick={() => void deleteUser(u)} className="text-xs font-bold px-2 py-1 text-red-600">حذف</button>
+                      </>}
                     </td>
                   </tr>
                 ))}
@@ -178,10 +207,11 @@ export const AdminDashboardPage: React.FC = () => {
                   <th className="pb-3 px-3">ظرفیت</th>
                   <th className="pb-3 px-3">سخنرانان</th>
                   <th className="pb-3 px-3">فضای اشغال‌شده</th>
+                  <th className="pb-3 px-3">عملیات</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50 dark:divide-slate-800/60">
-                {rooms.map((r) => (
+                {rooms.filter((r) => `${r.name} ${r.owner_username}`.toLowerCase().includes(search.toLowerCase())).map((r) => (
                   <tr key={r.id} className="hover:bg-gray-50/50 dark:hover:bg-slate-800/40">
                     <td className="py-3 px-3 text-xs text-gray-400 dark:text-slate-500 font-mono">{r.id}</td>
                     <td className="py-3 px-3 font-bold text-gray-800 dark:text-slate-200">{r.name}</td>
@@ -191,6 +221,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <td className="py-3 px-3 text-xs font-bold dark:text-slate-200">{r.capacity} نفر</td>
                     <td className="py-3 px-3 text-xs text-gray-500 dark:text-slate-400">{r.speakers_count}</td>
                     <td className="py-3 px-3 text-xs text-gray-500 dark:text-slate-400">{formatBytes(r.storage_used_bytes)}</td>
+                    <td className="py-3 px-3 whitespace-nowrap"><Link className="text-xs text-blue-600" to={`/rooms/${r.id}`}>مشاهده</Link><button onClick={() => void deleteRoom(r)} className="text-xs px-2 text-red-600">حذف</button></td>
                   </tr>
                 ))}
               </tbody>
@@ -235,6 +266,11 @@ export const AdminDashboardPage: React.FC = () => {
               </tbody>
             </table>
           )}
+        </div>
+        <div className="flex items-center gap-3 border-t border-gray-100 dark:border-slate-800 px-6 py-4 text-sm dark:text-slate-300">
+          <button disabled={pages[activeTab] === 0} onClick={() => setPages({ ...pages, [activeTab]: pages[activeTab] - 1 })} className="px-3 py-2 bg-gray-100 dark:bg-slate-800 rounded-xl disabled:opacity-40">صفحهٔ قبل</button>
+          <span>صفحهٔ {pages[activeTab] + 1}</span>
+          <button disabled={(activeTab === 'users' ? users : activeTab === 'rooms' ? rooms : logs).length < 50} onClick={() => setPages({ ...pages, [activeTab]: pages[activeTab] + 1 })} className="px-3 py-2 bg-gray-100 dark:bg-slate-800 rounded-xl disabled:opacity-40">صفحهٔ بعد</button>
         </div>
       </div>
     </div>

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { usePreferences } from '../i18n/preferences';
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
+  const { t } = usePreferences();
   const navigate = useNavigate();
 
   const [username, setUsername] = useState('');
@@ -19,7 +21,7 @@ export const LoginPage: React.FC = () => {
       await login(username, password);
       navigate('/rooms');
     } catch (err: any) {
-      setError(err.message || 'نام کاربری یا رمز عبور نادرست است.');
+      setError(err.message || t('invalidLogin'));
     } finally {
       setLoading(false);
     }
@@ -32,8 +34,8 @@ export const LoginPage: React.FC = () => {
           <div className="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl font-black mx-auto shadow-lg shadow-blue-600/30">
             مـاس
           </div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">ورود به حساب کاربری</h2>
-          <p className="text-sm text-gray-500 dark:text-slate-400">برای مدیریت اتاق‌ها و زمان‌بندی سخنرانی وارد شوید</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">{t('loginTitle')}</h2>
+          <p className="text-sm text-gray-500 dark:text-slate-400">{t('loginSubtitle')}</p>
         </div>
 
         {error && (
@@ -44,7 +46,7 @@ export const LoginPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">نام کاربری</label>
+            <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">{t('username')}</label>
             <input
               type="text"
               required
@@ -57,7 +59,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">رمز عبور</label>
+            <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">{t('password')}</label>
             <input
               type="password"
               required
@@ -74,19 +76,19 @@ export const LoginPage: React.FC = () => {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0"
           >
-            {loading ? 'در حال ورود…' : 'ورود به سامانه'}
+            {loading ? t('signInProgress') : t('login')}
           </button>
         </form>
 
         <div className="space-y-2 text-center text-xs text-gray-500 dark:text-slate-400">
           <p>
-            حساب کاربری ندارید؟{' '}
+            {t('noAccount')}{' '}
             <Link to="/register" className="text-blue-600 dark:text-blue-400 font-bold hover:underline">
-              ثبت‌نام رایگان
+              {t('register')}
             </Link>
           </p>
           <Link to="/recover" className="inline-block font-bold text-amber-700 dark:text-amber-400 hover:underline">
-            رمز عبور را فراموش کرده‌اید؟
+            {t('forgotPassword')}
           </Link>
         </div>
       </div>
