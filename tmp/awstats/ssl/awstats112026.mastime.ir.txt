@@ -1,0 +1,917 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202611 will be lost/reset.
+# Last config file used to build this data file was /home/mastim/tmp/awstats/ssl/awstats.mastime.ir.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2080                
+POS_TIME 2764                
+POS_VISITOR 10546               
+POS_DAY 20075               
+POS_DOMAIN 3636                
+POS_LOGIN 4196                
+POS_ROBOT 4351                
+POS_WORMS 4965                
+POS_EMAILSENDER 5096                
+POS_EMAILRECEIVER 5239                
+POS_SESSION 20897               
+POS_FILESIZE 29722               
+POS_REQUESTTIME 29875               
+POS_SIDER 21106               
+POS_FILETYPES 5374                
+POS_DOWNLOADS 5680                
+POS_OS 5763                
+POS_BROWSER 6066                
+POS_SCREENSIZE 7423                
+POS_UNKNOWNREFERER 7497                
+POS_UNKNOWNREFERERBROWSER 8356                
+POS_ORIGIN 8636                
+POS_SEREFERRALS 8780                
+POS_PAGEREFS 8962                
+POS_SEARCHWORDS 9193                
+POS_KEYWORDS 9362                
+POS_MISC 2427                
+POS_ERRORS 9438                
+POS_CLUSTER 4052                
+POS_SIDER_404 9653                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20261201002657 159 33218 13277080532350
+FirstTime 20261101083129
+LastTime 20261130165122
+LastUpdate 20261202113254 159 0 142 16 0
+TotalVisits 268                 
+TotalUnique 239                 
+MonthHostsKnown 0                   
+MonthHostsUnknown 240                 
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+RealPlayerSupport 0 0 0
+QuickTimeSupport 0 0 0
+AddToFavourites 0 34 0
+WindowsMediaPlayerSupport 0 0 0
+PDFSupport 0 0 0
+DirectorSupport 0 0 0
+JavaEnabled 0 0 0
+JavascriptDisabled 0 0 0
+TotalMisc 0 0 0
+FlashSupport 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 0 1 466008 8 12 11226
+1 5 7 937496 4 8 2723
+2 12 31 2894240 14 40 197125
+3 60 81 3523699 35 51 1371197
+4 35 45 1481031 10 10 5555
+5 106 122 2706707 16 19 363927
+6 86 95 1266337 13 20 284981
+7 165 171 1086430 14 16 8587
+8 74 84 1623258 12 20 567178
+9 64 75 1353490 156 169 1009982
+10 138 150 3031297 149 177 5413843
+11 48 61 1573330 14 21 2624709
+12 84 88 730477 8 9 793122
+13 655 708 1703693 347 362 5515898
+14 333 377 3796293 291 295 125506498
+15 810 859 2881462 329 334 69049593
+16 2357 2399 4259612 592 606 41885793
+17 2087 2103 3511006 179 181 40389003
+18 2415 2459 4821313 113 133 54744
+19 4348 4362 1545417 167 174 1143009
+20 1908 1922 2279617 26 28 364733
+21 290 296 1156681 16 24 913997
+22 5 7 282710 2 4 2441
+23 18 22 619725 4 5 3722
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 24
+ir 8206 8367 20785380
+ru 7408 7541 11028152
+us 401 437 4617288
+in 17 31 6557220
+cn 15 25 1398309
+de 10 25 2033511
+gb 7 36 31229
+be 5 8 282482
+dk 5 11 833778
+ro 5 7 279901
+ca 4 8 555680
+fr 3 6 280290
+ar 2 4 278388
+th 2 2 2192
+il 2 2 2192
+id 2 2 2192
+mx 2 2 2192
+br 1 1 1096
+se 1 1 1096
+pa 1 1 951
+eg 1 1 1096
+tr 1 1 2130
+ee 1 3 277292
+es 1 3 277292
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 13
+Python\-urllib/ 697 288123570 20261120194432 0
+Googlebot/ 93 4367425 20261130151959 27
+bot[\s_+:,\.\;\/\\-] 76 3968 20261130184755 74
+bingbot/ 19 306565 20261128140529 4
+curl 18 545581 20261120165846 0
+crawl 18 287502 20261123144010 5
+unknown 11 264 20261128100140 11
+[\s_+:,\.\;\/\\-]bot 8 6441 20261120134148 3
+Go\-http\-client/ 4 195735 20261116034219 1
+survey 3 6390 20261117225641 0
+scanner 2 2192 20261127061458 0
+java 1 0 20261123144009 0
+TelegramBot 1 951 20261116205655 0
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 14
+png 8 8768 0 0
+bak 1 951 0 0
+yml 1 951 0 0
+json 2 1902 0 0
+Unknown 15760 14215956 0 0
+html 236 244850 0 0
+xml 2 2192 0 0
+js 308 26601219 0 0
+yaml 1 951 0 0
+css 104 8342496 0 0
+php 98 107289 0 0
+txt 2 1902 0 0
+vars 1 951 0 0
+pypirc 1 951 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 1
+/.well-known/security.txt 2 0 1902
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 17
+winnt 1 1
+ios_iphone 9 8
+macosx8 1 1
+android10 2509 2365
+macosx 1 1
+win10 13623 13428
+unix 1 1
+android 9 5
+android12 1 1
+androidmarshmallow 28 2
+macosx15 106 100
+Unknown 48 29
+win11 1 1
+linuxubuntu 3 3
+macosx9 1 1
+linux 180 155
+win7 3 1
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 66
+chrome142.0.0.0 5 3
+chrome93.0.4577.82 1 1
+chrome132.0.0.0 1 1
+chrome152.0.7977.130 2757 2700
+chrome124.0.0.0 8 6
+firefox117.0 1 1
+chrome131.0.0.0 112 110
+safari18.4 1 1
+safari26.0 9 8
+chrome134.0.0.0 1 1
+chrome119.0.0.0 1 1
+firefox160.0 3 1
+real 1 1
+chrome150.0.0.0 10 6
+safari16.6.1 1 1
+chrome126.0.0.0 14 8
+firefox135.0 1 1
+chrome143.0.0.0 41 33
+chrome137.0.0.0 1 1
+chrome135.0.6422.113 3 3
+chrome133.0.0.0 2 2
+chrome147.0.0.0 29 15
+chrome148.0.0.0 4 4
+chrome128.0.0.0 2 2
+chrome136.0.0.0 1 1
+chrome135.0.0.0 14 11
+chrome49.0.2623.112 1 1
+chrome86.0.4240.198 3 1
+chrome123.0.0.0 3 1
+chrome130.0 1 1
+chrome145.0.0.0 7 3
+chrome109.0.0.0 143 136
+chrome110.0.0.0 1 1
+Unknown 11 4
+chrome152.0.0.0 14 5
+firefox158.0 3 1
+chrome151.0.0.0 25 10
+safari17.1.2 1 1
+firefox159.0 152 148
+chrome139.0.0.0 1 1
+firefox143.0 9 9
+chrome154.0.0.0 11 6
+chrome129.0.0.0 10 10
+chrome124.0 1 1
+chrome130.0.0.0 28 2
+safari17.0 4 4
+firefox141.0 1 1
+firefox116.0 1 1
+chrome140.0.0.0 7 3
+chrome153.0.0.0 5 5
+firefox133.0 4 4
+chrome157.0.8103.50 3 1
+chrome115.0.0.0 1 1
+chrome158.0.0.0 5189 5180
+chrome120.0.6099.130 1 1
+chrome157.0.0.0 6368 6233
+firefox126.0 2 2
+netscape5.0 2 2
+safari17.5 1 1
+chrome156.0.0.0 1429 1363
+chrome155.0.0.0 12 4
+firefox153.0 1 1
+chrome120.0.0.0 7 5
+opera111.0.0.0 1 1
+chrome92.0.1353 1 1
+mozilla 36 24
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 11
+RealCyber-enricher/0.2_(_internal_research;_contact_via_RealCyber_operator) 20261130165122
+Mozilla/5.0_(compatible;_cyber-asset-fetch/1) 20261117084454
+Mozilla/5.0_(compatible;_CensysInspect/1.1;__https://about.censys.io/) 20261130131005
+Python/3.12_aiohttp/3.14.3 20261124223123
+Mozilla/5.0_(compatible;_InternetMeasurement/1.0;__https://internet-measurement.com/) 20261124133946
+okhttp/5.3.0 20261117155611
+Chrome_Privacy_Preserving_Prefetch_Proxy 20261115195433
+Mozilla/5.0_(compatible;_DefaultsExposed/1.0;__https://defaults.exposed/headers) 20261101183509
+ZCode-WebFetch/0.1_(_https://zcode.ai;_coding-agent-cli) 20261106153849
+Mozilla/5.0_(compatible;_rust_sniffer/0.1;__https://github.com/) 20261125161909
+Mozilla/5.0_(compatible;_Dataprovider.com) 20261115185429
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 4
+Python/3.12_aiohttp/3.14.3 20261124223123
+Chrome_Privacy_Preserving_Prefetch_Proxy 20261115195433
+okhttp/5.3.0 20261117155611
+ZCode-WebFetch/0.1_(_https://zcode.ai;_coding-agent-cli) 20261106153849
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 625 693
+From1 4 4
+From2 11 11
+From3 2 5
+From4 15461 15812
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 2
+www_google_com 10 10
+www_bing_com 1 1
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 3
+https://github.com 1 1
+http://mail.mastime.ir:2095 1 1
+https://mail.mastime.ir 0 3
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 1
+www.mastime.ir 7
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 1
+www.mastime.ir 7
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 11
+409 2 856
+206 30 2721855
+503 105 29505
+401 185 48669
+405 4 621
+500 519 167252
+429 6 2772
+404 334 60693
+400 21 8531
+403 524 596248
+301 3 0
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 13
+/api/public/bogus-token/state 1 -
+/api/health 1 -
+/index.php 2 -
+/api/rooms/20 1 https://mastime.ir/rooms/3
+/api/rooms/14/recording/finish 1 https://mastime.ir/rooms/14/play
+/api/rooms/15/screen-share/status 9 https://mastime.ir/room/15
+/api/rooms/13/recording/finish 1 https://mastime.ir/rooms/13/play
+/api/rooms/19 1 https://mastime.ir/rooms/3
+/api/rooms/11/recording/finish 1 https://mastime.ir/rooms/11/play
+/api/rooms/22 302 https://mastime.ir/rooms/22
+/api/config 1 -
+/api/rooms/3/recording/finish 1 https://mastime.ir/rooms/3/play
+/api/rooms/24 12 https://mastime.ir/rooms/24
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 240
+185.139.34.189 7324 7443 10033391 20261120170442
+37.254.237.122 3772 3772 8354 20261120203208
+37.254.183.8 1335 1336 217109 20261120192213
+5.233.39.54 754 785 1743353 20261119182718
+188.122.124.239 511 513 349642 20261106171506
+185.107.248.161 217 219 462262 20261116214128
+185.107.248.240 158 158 96092 20261110203202
+5.219.141.118 151 153 456932 20261120135643
+198.145.136.114 145 145 288415 20261106160439
+185.105.123.68 132 134 304536 20261123071518
+5.209.147.99 129 131 382427 20261106160652
+93.110.94.122 107 110 742280 20261120060012
+5.218.87.4 85 88 390280 20261121030947
+5.219.161.161 77 77 29577 20261120144512
+185.139.34.125 75 84 343326 20261120171223
+5.116.36.103 69 71 313421 20261102100106
+5.218.126.152 67 70 324487 20261120160513
+5.22.15.41 58 59 36174 20261107153052
+5.219.190.87 57 59 447486 20261104123337
+5.233.35.176 45 49 744082 20261119083901
+91.133.187.203 39 41 316357 20261102203235
+52.53.217.40 35 35 38360 20261126102225
+35.159.39.29 35 35 38360 20261126091824
+13.57.32.187 35 35 38360 20261126143427
+5.219.149.14 33 34 121025 20261104202108
+78.158.188.127 1 4 296959 20261120023822
+54.224.45.49 1 2 2192 20261123101638
+173.239.213.89 1 1 1096 20261126083007
+5.106.27.254 5 7 277715 20261110143335
+27.130.19.234 1 1 1096 20261129152221
+91.251.39.151 1 1 951 20261109140631
+32.198.130.138 2 2 2192 20261107051622
+63.135.161.1 1 1 1096 20261117195040
+101.227.51.83 3 3 3288 20261130130606
+87.236.176.108 1 1 1096 20261118115802
+83.121.169.26 1 3 277292 20261110150602
+148.66.155.73 2 2 2192 20261112155216
+198.145.136.113 2 4 278243 20261106155923
+120.233.200.33 1 3 277292 20261121232645
+37.202.163.222 3 5 277709 20261116023721
+45.131.193.20 1 1 1096 20261128202837
+45.56.195.27 1 3 277292 20261112033247
+5.212.140.95 1 3 277292 20261124040307
+94.247.172.129 1 1 1096 20261128133150
+45.138.12.217 5 7 942666 20261122050806
+5.219.190.129 8 8 29096 20261105082634
+130.255.242.234 2 4 278243 20261103121524
+66.132.186.204 1 1 1096 20261102031755
+3.223.154.19 1 1 1096 20261120181131
+5.120.66.221 1 3 277292 20261117143124
+35.170.47.41 1 1 1096 20261107051622
+85.87.221.220 1 3 277292 20261121050325
+5.209.134.0 13 15 316360 20261111055623
+93.110.189.106 20 24 648565 20261116210130
+5.9.94.125 3 8 645004 20261129051007
+32.199.154.197 1 2 2192 20261103132345
+93.110.176.145 13 13 61347 20261107090906
+168.119.80.126 2 3 91371 20261129051005
+193.36.224.37 1 1 1096 20261116134420
+78.46.122.86 1 3 277292 20261102025241
+45.132.115.242 1 1 1096 20261128062503
+184.197.18.87 1 1 1096 20261130140902
+113.195.173.191 1 3 277292 20261122111132
+216.251.143.109 1 3 277292 20261124032957
+3.230.90.224 1 1 1096 20261121034711
+89.196.74.146 1 3 277292 20261118143043
+156.197.99.240 1 1 1096 20261121153700
+193.56.116.139 1 1 1096 20261121083523
+2.31.168.29 4 5 541 20261106143414
+44.248.43.12 1 1 2130 20261127054509
+174.129.91.61 1 2 2192 20261113134602
+188.213.202.15 1 1 1096 20261123192956
+223.66.156.13 1 1 951 20261121104453
+84.47.253.160 1 3 277292 20261102100006
+104.28.193.185 5 6 191627 20261110192820
+66.132.159.121 1 1 1096 20261123080233
+5.218.69.150 19 19 35981 20261117102015
+192.227.176.16 1 1 1096 20261116043501
+3.220.155.170 1 1 1096 20261106205625
+172.241.168.50 1 2 187823 20261126103723
+162.120.187.159 1 1 951 20261115195433
+146.190.208.158 1 1 1096 20261128163428
+185.247.137.30 1 1 1096 20261122092124
+169.40.142.144 3 3 6390 20261127180230
+45.138.12.215 3 10 3268446 20261112165052
+66.132.172.139 1 3 285415 20261130124354
+189.75.178.174 1 1 1096 20261124221917
+87.236.176.126 1 1 1096 20261123181939
+178.131.162.97 1 3 277292 20261103024224
+190.177.225.100 1 3 277292 20261122111138
+5.208.135.242 14 16 338922 20261112084257
+5.211.71.68 8 10 278673 20261116205814
+5.127.220.172 3 5 277655 20261101083131
+206.189.177.130 1 1 1096 20261107145011
+143.198.55.9 1 1 951 20261103082345
+120.192.217.44 1 3 277292 20261121050307
+91.133.230.27 2 4 2853 20261120143057
+77.74.177.118 1 1 1096 20261127055555
+185.107.248.61 7 9 284358 20261122185950
+137.184.37.199 1 1 951 20261103163457
+144.172.115.247 4 4 2192 20261127173021
+104.28.225.185 7 7 6657 20261110192820
+5.62.230.188 1 3 277292 20261106171438
+102.220.161.89 2 2 2192 20261121204112
+91.251.8.68 3 5 277665 20261107034116
+5.126.17.130 1 3 277292 20261107031013
+31.2.138.75 1 2 0 20261115143023
+5.218.78.27 3 3 5972 20261124191846
+5.123.144.223 1 2 0 20261102095634
+66.132.172.180 1 3 285415 20261101174313
+185.107.248.196 7 7 30966 20261114181003
+136.144.35.58 1 1 1096 20261117063541
+39.129.125.27 1 3 277292 20261122161934
+5.250.67.191 24 25 8541 20261111065146
+5.215.97.200 1 1 951 20261101083129
+93.117.96.35 1 3 277292 20261116083153
+146.70.134.188 2 28 30688 20261104133720
+113.233.211.176 2 2 2192 20261122074658
+47.79.233.158 1 1 0 20261125161909
+66.249.93.225 1 1 1096 20261115195433
+57.128.165.100 2 5 279194 20261123065738
+93.110.146.109 17 17 62983 20261111104636
+5.52.149.161 1 3 277292 20261109083035
+54.209.251.66 1 2 2192 20261103112518
+82.180.214.182 1 3 277292 20261107034931
+45.138.12.216 6 11 2342820 20261124210623
+175.164.3.50 1 1 1096 20261121064045
+172.241.241.112 1 2 187823 20261110065908
+23.106.22.243 1 3 207490 20261120095856
+3.18.186.238 2 2 2192 20261127230206
+91.251.41.54 19 21 368204 20261108205552
+200.76.169.34 2 2 2192 20261102082505
+91.251.113.194 5 7 286756 20261128142922
+54.81.38.60 1 2 2192 20261117155610
+8.134.177.202 1 1 1096 20261122044304
+5.250.19.227 22 24 318946 20261126162716
+212.156.70.154 1 1 2130 20261119085706
+52.210.255.21 1 1 0 20261101183509
+152.42.135.70 1 1 1096 20261111064510
+113.224.132.49 1 1 1096 20261117084454
+91.251.215.169 2 2 1199 20261128174724
+185.193.209.5 1 3 277292 20261121205530
+194.150.69.244 1 3 277292 20261114113245
+2.57.168.24 1 1 1096 20261119091210
+37.63.171.32 1 3 277292 20261117143925
+5.125.235.68 1 3 277292 20261101222538
+172.241.187.97 1 2 187823 20261117073655
+185.247.137.33 1 1 1096 20261124133946
+5.239.173.104 1 3 277292 20261128203847
+185.198.240.156 1 1 1096 20261116161124
+46.225.12.50 1 3 277292 20261103143044
+106.63.26.140 1 1 2130 20261101221254
+66.132.172.100 1 3 285415 20261123195116
+83.122.225.39 1 3 277292 20261112143018
+66.132.195.96 1 3 285415 20261116204043
+167.94.146.58 1 1 1096 20261113154253
+136.144.35.65 1 1 1096 20261121215649
+152.32.132.203 1 1 1096 20261116034210
+136.144.42.11 1 1 1096 20261127074258
+85.185.32.4 1 3 277292 20261107025804
+165.232.175.97 1 1 951 20261129140744
+2.57.168.21 1 1 1096 20261115190527
+93.110.190.108 6 7 27109 20261102170111
+45.130.83.29 1 1 1096 20261116091946
+159.195.200.51 1 3 277292 20261122033127
+158.58.121.8 1 2 0 20261113143208
+142.147.225.55 1 1 951 20261114131114
+69.194.105.211 11 13 311909 20261107031058
+149.56.160.189 2 2 951 20261115185509
+5.210.99.217 1 3 277292 20261106143028
+5.22.75.181 13 15 332048 20261101111523
+66.132.195.89 0 1 193519 
+66.132.195.113 1 1 1096 20261130131005
+100.27.226.98 1 2 2192 20261103110739
+60.16.247.151 1 1 1096 20261114094227
+3.91.45.89 1 2 2192 20261113133354
+18.235.22.36 1 1 1096 20261121034711
+173.239.224.202 1 1 1096 20261118082651
+136.144.35.54 1 1 1096 20261119095910
+5.211.129.122 1 3 277292 20261108143029
+5.126.227.141 1 3 277292 20261112072540
+178.105.218.201 1 3 0 20261110023318
+159.173.134.111 2 5 279194 20261122193404
+37.129.168.215 1 3 277292 20261102111112
+5.123.202.86 1 3 0 20261113143246
+87.236.176.168 1 1 1096 20261122105347
+185.247.137.117 1 1 1096 20261118113801
+104.234.53.211 1 1 1096 20261124171314
+185.107.248.235 1 3 277292 20261124151422
+63.141.49.55 20 20 109 20261120201615
+5.218.238.229 13 15 331996 20261102064226
+136.144.35.215 1 1 1096 20261124225859
+91.133.172.220 1 3 277292 20261102103011
+173.239.227.189 1 1 1096 20261128145750
+3.151.194.164 2 2 2192 20261124205505
+183.204.41.22 1 3 277292 20261120174228
+5.209.4.16 7 9 279962 20261109144356
+5.9.22.125 1 1 951 20261114145256
+5.22.36.58 22 22 93988 20261115082714
+45.91.85.5 1 2 187823 20261110070857
+100.57.75.226 1 1 1096 20261121034711
+37.254.235.236 14 16 334580 20261106064215
+185.105.123.50 4 8 555324 20261103091510
+165.232.139.172 1 1 951 20261103213943
+138.201.135.169 1 3 277292 20261128180102
+58.136.58.43 1 1 1096 20261130165122
+107.172.58.36 1 1 1096 20261115213310
+98.93.150.242 1 2 2192 20261107113839
+5.211.99.92 8 10 308258 20261111164911
+185.107.248.202 24 24 73086 20261102193726
+5.115.122.159 1 3 277292 20261107041245
+144.217.135.200 1 1 2130 20261115185429
+98.84.92.170 1 1 1096 20261114043059
+137.184.55.175 1 1 1096 20261125114632
+23.106.193.141 1 3 207490 20261120094519
+86.55.169.98 3 5 278043 20261112043414
+159.195.202.171 2 2 1902 20261122033126
+159.195.201.177 1 3 277292 20261107043856
+5.250.116.196 1 3 277292 20261107034046
+97.74.89.162 4 4 4384 20261113013704
+157.230.12.23 1 1 1096 20261114074840
+5.250.52.29 10 10 30213 20261102110948
+83.121.38.157 1 3 277292 20261105024434
+195.201.168.79 2 3 91371 20261129050948
+5.215.0.26 1 3 277292 20261127030508
+190.109.12.37 1 1 951 20261120174238
+185.107.248.154 8 8 31448 20261116200200
+5.209.238.229 12 12 32195 20261107041406
+173.239.211.242 1 1 1096 20261119061636
+159.65.230.135 1 1 1096 20261121105606
+62.169.24.52 1 1 1096 20261108121353
+45.58.235.66 1 3 277292 20261102023637
+37.98.81.69 2 2 751 20261112084948
+149.22.93.155 18 18 89250 20261106170016
+66.132.172.35 1 1 1096 20261102032247
+5.218.46.136 19 19 218 20261120191224
+169.58.19.168 1 1 1122 20261119192955
+66.132.172.187 1 3 285415 20261123083133
+190.189.60.175 1 1 1096 20261124223123
+66.132.159.117 1 2 91896 20261116211911
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 30
+20261101 21 29 1175491 7
+20261102 171 189 2483026 15
+20261103 14 27 1397580 10
+20261104 92 121 599199 7
+20261105 11 13 307484 3
+20261106 838 853 2315044 13
+20261107 108 128 3321634 15
+20261108 21 25 646592 3
+20261109 11 15 562465 5
+20261110 179 189 1691037 8
+20261111 63 68 697238 6
+20261112 26 36 1456044 8
+20261113 10 16 476968 7
+20261114 13 15 313448 8
+20261115 32 33 105568 10
+20261116 264 282 3484275 14
+20261117 26 32 783868 8
+20261118 28 34 931404 7
+20261119 8097 8245 11873778 12
+20261120 5686 5719 4363442 18
+20261121 45 54 1172570 16
+20261122 22 37 2616378 12
+20261123 140 150 1160040 8
+20261124 14 20 848684 11
+20261125 2 4 933112 2
+20261126 129 132 622945 6
+20261127 10 12 290196 7
+20261128 17 26 1872357 12
+20261129 6 12 737471 5
+20261130 7 9 291991 5
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 7
+0s-30s 209
+30mn-1h 6
+2mn-5mn 10
+15mn-30mn 3
+5mn-15mn 9
+1h+ 5
+30s-2mn 26
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 225
+/api/rooms/3/timer/state 5028 86299 3 3
+/api/rooms/3 2109 4759166 1 2
+/api/public/rUG16p7nnX238JnYfjy-Pc0UgmJDABjOXfGxnwBYX2I/state 891 18414 0 2
+/api/rooms/25/timer/state 837 1000 0 0
+/api/rooms/25/screen-share/signals 790 18725 0 0
+/api/public/rUG16p7nnX238JnYfjy-Pc0UgmJDABjOXfGxnwBYX2I/reactions 685 74915 0 1
+/api/rooms 444 766543 3 37
+/api/public/i-VnJ4DPXf2ZNbZ2g54t3M-oDkLt5m4S9tvlHbp-8Bw/state 351 33912 0 0
+/api/auth/me 299 101028 7 1
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/state 267 23338 0 1
+/api/public/i-VnJ4DPXf2ZNbZ2g54t3M-oDkLt5m4S9tvlHbp-8Bw/reactions 255 15939 0 0
+/api/public/vT8_IM6RKLCYYudBXf-tVlCCKBgZCIKwseCoOkenjfk/state 241 2168 0 0
+/ 236 244850 189 155
+/api/public/vT8_IM6RKLCYYudBXf-tVlCCKBgZCIKwseCoOkenjfk/screen-share/signals 229 1520637 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/reactions 211 15167 0 0
+/api/rooms/38 188 641401 1 2
+/rooms 137 59786 17 2
+/api/public/VNZWtm3U-M3bI3XsClkgUew8rTdYUsAbZh5FZvOfpt4/state 136 5090 0 0
+/api/auth/login 133 46821 5 1
+/api/admin/users 133 791621 1 1
+/api/rooms/12/timer/state 128 280727 0 0
+/api/public/vT8_IM6RKLCYYudBXf-tVlCCKBgZCIKwseCoOkenjfk/reactions 125 7686 0 0
+/api/admin/stats 123 13015 1 0
+/api/admin/audit-logs 121 2521948 0 10
+/api/admin/rooms 120 265471 0 2
+/i.php 3 3288 0 0
+/api/support/conversations 25 7877 0 0
+/api/rooms/18 57 206943 0 0
+/api/support/conversations/1 1 557 0 0
+/api/rooms/11/files/32 1 131 0 0
+/rooms/35 1 974 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/speaker/enter 1 189 0 0
+/api/public/ZiGaS1RPM6Y2K6dIhNmF5LJWecilSFdibzHmy0sFdj4/reactions 3 189 0 0
+/api/rooms/20 2 3803 0 0
+/recover 1 951 1 1
+/api/rooms/15 8 26585 0 0
+/api/public/5sZoRi5kAPOyT4c9ErJy-Mu4OPrV8KeuMQxk4LVF2jA/reactions 12 756 0 0
+/api/rooms/3/recording/finish 3 1577 0 0
+/api/rooms/37 11 17845 0 1
+/api/rooms/9/timer/action 3 7030 0 0
+/api/rooms/38/timer/state 62 94456 0 0
+/config.json 1 951 1 0
+/api/rooms/3/screen-share/status 29 754 0 0
+/api/rooms/3/reset-all 1 228 0 0
+/api/rooms/9/recording/chunk 1 83 0 0
+/api/rooms/11/timer/state 67 39919 0 0
+/api/public/cYUNmKOLHooA_PbgUKOWvVxCGkWBjxeHGUlRsyktWy4/state 8 2822 0 0
+/tmp/phpinfo.php 3 3288 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/speaker/recording/chunk 2 116 0 0
+/webroot/index.php/_environment 3 3288 0 0
+/api/rooms/15/timer/state 8 11095 0 0
+/api/admin/dashboard 26 5124 0 0
+/secrets.json 1 951 0 0
+/api/rooms/10/reactions/toggle 1 37 0 0
+/phpinfo.php 3 3288 0 0
+/api/rooms/10/speakers/135 1 143 0 0
+/rooms/3/play 2 1948 0 0
+/api/auth/register 13 4922 1 0
+/phpinfo 3 3288 0 0
+/api/settings 18 1597 0 0
+/info.php 3 3288 0 0
+/api/rooms/24 5 10113 0 0
+/api/rooms/3/report/pdf 3 148523 0 0
+/api/rooms/33/timer/state 14 25113 0 0
+/api/rooms/16 9 20600 0 0
+/api/rooms/17/timer/state 113 5538 0 0
+/api/rooms/16/timer/state 5 2769 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/speaker/heartbeat 13 485 0 0
+/_phpinfo.php 3 3288 0 0
+/wp-config.php.bak 1 951 0 0
+/debug.php 3 3288 0 0
+/public/cYUNmKOLHooA_PbgUKOWvVxCGkWBjxeHGUlRsyktWy4 2 1048 0 0
+/public/i-VnJ4DPXf2ZNbZ2g54t3M-oDkLt5m4S9tvlHbp-8Bw 3 1945 0 0
+/api/rooms/3/speakers/reorder 5 950 0 0
+/api/rooms/11 46 57346 0 1
+/config.yml 1 951 0 0
+/public/rUG16p7nnX238JnYfjy-Pc0UgmJDABjOXfGxnwBYX2I 8 7699 0 0
+/hosting/phpinfo.php 3 3288 0 0
+/settings 2 1648 0 1
+/api/rooms/35 77 275425 0 0
+/api/rooms/11/speakers/152 1 226 0 0
+/api/rooms/9/recording/start 1 87 0 0
+/api/rooms/33/speakers/326/unfreeze 2 494 0 0
+/login 35 15524 7 3
+/.dev.vars 1 951 0 0
+/api/rooms/14/timer/state 13 1436 0 0
+/.aws/credentials 1 951 0 0
+/rooms/38 9 3804 0 0
+/api/public/rUG16p7nnX238JnYfjy-Pc0UgmJDABjOXfGxnwBYX2I/report/pdf 1 48983 0 0
+/mail/phpinfo.php 3 3288 0 0
+/api/public/5sZoRi5kAPOyT4c9ErJy-Mu4OPrV8KeuMQxk4LVF2jA/state 17 2623 0 0
+/api/rooms/17/speakers/export 1 6371 0 0
+/rooms/22 2 974 0 0
+/rooms/15/play 1 951 0 0
+/api/rooms/3/files/33/play 1 0 0 0
+/api/rooms/5 7 5018 0 0
+/api/rooms/17 42 148420 0 0
+/api/rooms/11/recording/chunk 3 255 0 0
+/rooms/24 1 974 0 0
+/api/rooms/15/speakers/export 1 6371 0 0
+/api/speakers/excel-template 4 25277 0 0
+/api/rooms/9 3 9087 0 1
+/api/rooms/38/recording/start 4 348 0 0
+/rooms/18 1 974 0 0
+/api/public/vT8_IM6RKLCYYudBXf-tVlCCKBgZCIKwseCoOkenjfk/screen-share 5 815 0 0
+/sitemap.xml 2 2192 0 2
+/api/rooms/23 5 10501 0 0
+/server-info.php 3 3288 0 0
+/api/rooms/10/recording/start 2 174 0 0
+/api/rooms/38/recording/chunk 5 424 0 0
+/api/rooms/3/recording/start 8 690 0 0
+/room/15 1 951 0 0
+/api/rooms/5/timer/action 1 964 0 0
+/api/rooms/12/timer/action 1 2351 0 0
+/api/rooms/17/election/results 1 55 0 0
+/_environment 3 3288 0 0
+/info 3 3288 0 0
+/api/rooms/11/speakers/151 1 232 0 0
+/register 2 1902 1 2
+/api/rooms/22 37 13067 0 0
+/api/rooms/10/timer/state 24 16612 0 0
+/profile 3 2853 0 0
+/dashboard 1 951 0 0
+/public/vT8_IM6RKLCYYudBXf-tVlCCKBgZCIKwseCoOkenjfk 5 974 0 0
+/test/phpinfo.php 3 3288 0 0
+/api/rooms/11/recording/start 2 174 0 0
+/api/rooms/18/timer/state 20 2769 0 0
+/api/rooms/12 1 3031 0 0
+/api/rooms/11/reset-all 1 228 0 0
+/api/rooms/10/recording/finish 1 193 0 0
+/admin/phpinfo.php 3 3288 0 0
+/recording/status 2 1902 0 2
+/api/rooms/5/speakers/13 1 245 0 0
+/api/public/i-VnJ4DPXf2ZNbZ2g54t3M-oDkLt5m4S9tvlHbp-8Bw/speaker/heartbeat 12 448 0 0
+/api/rooms/38/timer/action 10 30789 0 0
+/api/rooms/39/timer/state 2 2578 0 0
+/api/admin/support-agents 3 435 0 0
+/admin 33 21843 2 0
+/public/5sZoRi5kAPOyT4c9ErJy-Mu4OPrV8KeuMQxk4LVF2jA 2 951 0 0
+/api/auth/profile 9 2734 0 0
+/api/rooms/13 3 9099 0 0
+/api/public/VNZWtm3U-M3bI3XsClkgUew8rTdYUsAbZh5FZvOfpt4/reactions 102 7376 0 0
+/api/rooms/38/recording/finish 2 1139 0 0
+/public/VNZWtm3U-M3bI3XsClkgUew8rTdYUsAbZh5FZvOfpt4 1 974 0 0
+/api/rooms/34 2 7322 0 0
+/wp-login.php 23 25089 23 23
+/api/rooms/15/timer/action 3 8320 0 0
+/api/rooms/27 1 237 0 0
+/test.php 3 3288 0 0
+/api/room-templates 11 42812 0 0
+/api/rooms/14/timer/action 4 2842 0 0
+/_profiler/phpinfo 3 3288 0 0
+/api/rooms/13/recording/chunk 22 1879 0 1
+/wp-json/batch/v1 1 1096 0 0
+/rooms/11 3 951 3 0
+/api/rooms/21/speakers/import 1 205 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/speaker/recording/start 1 87 0 0
+/api/rooms/3/files/30/play 1 0 0 0
+/api/rooms/19 1 237 0 0
+/wp-json/wp/v2/pages 1 1096 0 0
+/public/phpinfo.php 3 3288 0 0
+/phpversion.php 3 3288 0 0
+/.well-known/traffic-advice 1 1096 1 1
+/api/rooms/13/recording/start 2 174 0 0
+/api/rooms/33/timer/action 3 15075 0 0
+/api/rooms/39/files 1 267 0 0
+/api/rooms/21 2 3843 0 0
+/api/rooms/19/speakers/export 1 6369 0 0
+/rooms/23 1 974 0 0
+/api/rooms/38/files/34/play 1 0 0 0
+/api/admin/users/29/role 5 340 0 0
+/pinfo.php 3 3288 0 0
+/server-status.php 3 3288 0 0
+/api/rooms/5/reactions/toggle 2 73 0 0
+/rooms/3 27 18711 0 0
+/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8 2 1902 0 0
+/api/rooms/32 1 237 0 0
+/api/auth/logout 33 4719 0 4
+/api/rooms/26 1 237 0 0
+/api/rooms/10/timer/action 2 8404 0 0
+/rooms/5/play 1 951 0 0
+/config.yaml 1 951 0 0
+/api/public/i-VnJ4DPXf2ZNbZ2g54t3M-oDkLt5m4S9tvlHbp-8Bw/speaker/enter 1 165 0 0
+/api/rooms/3/files/29 1 131 0 0
+/rooms/37 1 951 0 0
+/support 1 697 0 0
+/api/rooms/5/recording/start 10 860 0 0
+/api/rooms/3/timer/action 21 21393 0 0
+/api/rooms/14 1 709 0 0
+/rooms/3/edit 3 2621 0 0
+/api/rooms/3/speakers/export 2 12584 0 0
+/api/rooms/33 50 334023 0 0
+/api/rooms/12/recording/start 10 870 0 0
+/api/public/cYUNmKOLHooA_PbgUKOWvVxCGkWBjxeHGUlRsyktWy4/reactions 6 479 0 0
+/api/rooms/13/timer/action 4 9417 0 0
+/api/rooms/9/timer/state 56 18753 0 0
+/.pypirc 1 951 0 0
+/api/rooms/3/recording/chunk 16 1346 0 0
+/api/public/ruDmNkMU6spiw4k086QWLeOjQ6NYXKB3WXBl_-JlLc8/speaker/recording/finish 1 337 0 0
+/api/rooms/3/reactions/toggle 25 912 0 0
+/cpanel/phpinfo.php 3 3288 0 0
+/api/public/rUG16p7nnX238JnYfjy-Pc0UgmJDABjOXfGxnwBYX2I/screen-share 3 78 0 0
+/rooms/17 1 972 0 0
+/public/ZiGaS1RPM6Y2K6dIhNmF5LJWecilSFdibzHmy0sFdj4 1 973 0 0
+/smtp/phpinfo.php 3 3288 0 3
+/api/rooms/5/timer/state 103 16857 0 0
+/api/rooms/11/timer/action 11 10766 0 0
+/old/phpinfo.php 3 3288 0 0
+/api/rooms/13/timer/state 9 7063 0 0
+/old_phpinfo.php 3 3288 0 0
+/php-info.php 3 3288 0 0
+/php.php 3 3288 0 0
+/api/public/ZiGaS1RPM6Y2K6dIhNmF5LJWecilSFdibzHmy0sFdj4/state 5 2855 0 0
+/api/rooms/25/screen-share/start 1 163 0 0
+/api/rooms/25 56 77728 0 0
+/api/rooms/11/recording/finish 1 491 0 0
+/api/rooms/11/files/31 1 131 0 0
+/p.php 3 3288 0 0
+/api/rooms/15/screen-share/status 73 1898 0 0
+/api/admin/users/22/toggle-active 2 367 0 0
+/api/rooms/10 2 11375 0 1
+/api/rooms/39 14 42616 0 1
+/pi.php 3 3288 0 0
+/dev/phpinfo.php 3 3288 0 0
+/api/rooms/28 1 237 0 0
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 7
+44-100 1083
+1K-2K 984
+2K-5K 2816
+100-500 2870
+0-44 9798
+5K+ 1004
+500-1K 688
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME

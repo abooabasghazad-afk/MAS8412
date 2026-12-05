@@ -1,0 +1,642 @@
+AWSTATS DATA FILE 8.0 (build 20240604)
+# If you remove this file, all statistics for date 202610 will be lost/reset.
+# Last config file used to build this data file was /home/mastim/tmp/awstats/awstats.mastime.ir.conf.
+
+# Position (offset in bytes) in this file for beginning of each section for
+# direct I/O access. If you made changes somewhere in this file, you should
+# also remove completely the MAP section (AWStats will rewrite it at next
+# update).
+BEGIN_MAP 28
+POS_GENERAL 2076                
+POS_TIME 2748                
+POS_VISITOR 12701               
+POS_DAY 16473               
+POS_DOMAIN 3449                
+POS_LOGIN 3864                
+POS_ROBOT 4019                
+POS_WORMS 4294                
+POS_EMAILSENDER 4425                
+POS_EMAILRECEIVER 4568                
+POS_SESSION 16821               
+POS_FILESIZE 18672               
+POS_REQUESTTIME 18815               
+POS_SIDER 17007               
+POS_FILETYPES 4703                
+POS_DOWNLOADS 4943                
+POS_OS 4991                
+POS_BROWSER 5217                
+POS_SCREENSIZE 5903                
+POS_UNKNOWNREFERER 5977                
+POS_UNKNOWNREFERERBROWSER 6456                
+POS_ORIGIN 6628                
+POS_SEREFERRALS 6765                
+POS_PAGEREFS 6919                
+POS_SEARCHWORDS 7179                
+POS_KEYWORDS 7331                
+POS_MISC 2411                
+POS_ERRORS 7390                
+POS_CLUSTER 3720                
+POS_SIDER_404 7560                
+END_MAP
+
+# LastLine    = Date of last record processed - Last record line number in last log - Last record offset in last log - Last record signature value
+# FirstTime   = Date of first visit for history file
+# LastTime    = Date of last visit for history file
+# LastUpdate  = Date of last update - Nb of parsed records - Nb of parsed old records - Nb of parsed new records - Nb of parsed corrupted - Nb of parsed dropped
+# TotalVisits = Number of visits
+# TotalUnique = Number of unique visitors
+# MonthHostsKnown   = Number of hosts known
+# MonthHostsUnKnown = Number of hosts unknown
+BEGIN_GENERAL 8
+LastLine 20261101183509 1 0 9239258186946
+FirstTime 20261014065742
+LastTime 20261031182456
+LastUpdate 20261102144148 1 0 0 0 0
+TotalVisits 97                  
+TotalUnique 92                  
+MonthHostsKnown 0                   
+MonthHostsUnknown 98                  
+END_GENERAL
+
+# Misc ID - Pages - Hits - Bandwidth
+BEGIN_MISC 10
+PDFSupport 0 0 0
+FlashSupport 0 0 0
+WindowsMediaPlayerSupport 0 0 0
+DirectorSupport 0 0 0
+JavascriptDisabled 0 0 0
+RealPlayerSupport 0 0 0
+QuickTimeSupport 0 0 0
+AddToFavourites 0 14 0
+JavaEnabled 0 0 0
+TotalMisc 0 0 0
+END_MISC
+
+# Hour - Pages - Hits - Bandwidth - Not viewed Pages - Not viewed Hits - Not viewed Bandwidth
+BEGIN_TIME 24
+0 1 1 951 4 5 3135
+1 2 4 221572 4 4 4016
+2 2 2 1811 28 29 35010
+3 4 6 223002 7 10 11468
+4 6 8 225227 11 15 9663
+5 3 3 2145 9 10 11152
+6 80 80 57213 55 56 53608
+7 19 31 557240 29 29 7603
+8 3 3 3297 11 15 14331
+9 3 3 4322 6 6 7452
+10 0 0 0 6 7 5655
+11 11 19 2106 31 33 30014
+12 41 62 1661226 142 151 147077
+13 6 11 325202 24 27 25662
+14 7 9 288418 151 163 289109
+15 0 0 0 22 22 27522
+16 5 9 393925 5 7 4261
+17 3 3 1096 53 58 59037
+18 18 36 1783240 18 20 7554
+19 4 9 956593 42 46 45466
+20 6 8 224011 33 40 40194
+21 2 2 1844 22 22 24420
+22 1 1 715 2 2 2502
+23 1 1 1099 2 2 1924
+END_TIME
+
+# Domain - Pages - Hits - Bandwidth
+# The 25 first Pages must be first (order not required for others)
+BEGIN_DOMAIN 15
+us 121 140 1467829
+ir 53 90 2301509
+de 17 32 1542404
+ca 9 9 7049
+cn 7 9 227415
+ru 3 7 862447
+zz 3 3 261
+nl 3 6 308112
+ro 3 3 192
+jp 2 2 1844
+in 2 3 102712
+fr 2 4 111135
+dk 1 1 1129
+cz 1 1 2130
+pl 1 1 87
+END_DOMAIN
+
+# Cluster ID - Pages - Hits - Bandwidth
+BEGIN_CLUSTER 0
+END_CLUSTER
+
+# Login - Pages - Hits - Bandwidth - Last visit
+# The 10 first Pages must be first (order not required for others)
+BEGIN_LOGIN 0
+END_LOGIN
+
+# Robot ID - Hits - Bandwidth - Last visit - Hits on robots.txt
+# The 25 first Hits must be first (order not required for others)
+BEGIN_ROBOT 4
+scanner 39 42744 20261031065654 0
+Go\-http\-client/ 4 103443 20261025140759 1
+Googlebot/ 4 1256 20261030053316 2
+unknown 2 48 20261023185201 2
+END_ROBOT
+
+# Worm ID - Hits - Bandwidth - Last visit
+# The 5 first Hits must be first (order not required for others)
+BEGIN_WORMS 0
+END_WORMS
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first Hits must be first (order not required for others)
+BEGIN_EMAILSENDER 0
+END_EMAILSENDER
+
+# EMail - Hits - Bandwidth - Last visit
+# The 20 first hits must be first (order not required for others)
+BEGIN_EMAILRECEIVER 0
+END_EMAILRECEIVER
+
+# Files type - Hits - Bandwidth - Bandwidth without compression - Bandwidth after compression
+BEGIN_FILETYPES 10
+xml 4 3274 0 0
+php 6 3583 0 0
+css 28 537277 0 0
+woff2 8 889216 0 0
+js 55 5371871 0 0
+html 79 59147 0 0
+axd 3 2145 0 0
+Unknown 115 60447 0 0
+json 10 7150 0 0
+action 3 2145 0 0
+END_FILETYPES
+
+# Downloads - Hits - Bandwidth
+BEGIN_DOWNLOADS 0
+END_DOWNLOADS
+
+# OS ID - Hits
+BEGIN_OS ID - Hits - Pages 12
+android12 21 15
+androidpie 4 2
+android10 5 3
+win7 31 13
+win10 44 37
+android11 6 2
+macosx15 4 4
+Unknown 109 106
+ios_ipad 1 1
+win8.1 1 1
+macosx14 1 1
+linux 84 43
+END_OS
+
+# Browser ID - Hits - Pages
+BEGIN_BROWSER 32
+msie11.0 23 8
+chrome136.0.0.0 1 1
+chrome122.0.6261.119 2 2
+chrome101.0.0.0 4 2
+netscape5.0 82 79
+chrome130.0.0.0 1 1
+chrome155.0.8059.43 19 13
+chrome124.0.0.0 1 1
+chrome137.0.0.0 1 1
+chrome156.0.8078.47 6 2
+firefox115.0 8 5
+chrome134.0.0.0 4 2
+safari 1 1
+chrome120.0.0.0 1 1
+chrome125.0.0.0 1 1
+chrome126.0.0.0 5 5
+chrome129.0.0.0 4 4
+chrome88.0.1 1 1
+chrome76.0.3809.132 1 1
+chrome81.0.4044.122 1 1
+firefox153.0 2 2
+safari18.5 1 1
+Unknown 5 5
+chrome155.0.0.0 45 24
+chrome153.0.0.0 1 1
+chrome92.0.4515.107 5 3
+chrome109.0.0.0 28 23
+chrome78.0.3904.62 2 2
+chrome143.0.0.0 3 1
+chrome100.0.4896.60 1 1
+chrome156.0.0.0 29 11
+mozilla 22 22
+END_BROWSER
+
+# Screen size - Hits
+BEGIN_SCREENSIZE 0
+END_SCREENSIZE
+
+# Unknown referer OS - Last visit date
+BEGIN_UNKNOWNREFERER 7
+Mozilla/5.0_(l9scan/2.0.3363e2334323e24343e29383;__https://leakix.net) 20261026063245
+Mozilla/5.0 20261025051129
+GuzzleHttp/7 20261014065742
+Mozilla/5.0_(compatible;_CensysInspect/1.1;__https://about.censys.io/) 20261030044500
+Mozilla/5.0_(compatible;_Let's_Encrypt_validation_server;__https://www.letsencrypt.org) 20261014124903
+fasthttp 20261023042923
+Cpanel-HTTP-Client/1.0 20261014124729
+END_UNKNOWNREFERER
+
+# Unknown referer Browser - Last visit date
+BEGIN_UNKNOWNREFERERBROWSER 3
+Cpanel-HTTP-Client/1.0 20261014124729
+fasthttp 20261023042923
+GuzzleHttp/7 20261014065742
+END_UNKNOWNREFERERBROWSER
+
+# Origin - Pages - Hits 
+BEGIN_ORIGIN 6
+From0 192 201
+From1 1 1
+From2 2 2
+From3 4 6
+From4 29 101
+From5 0 0
+END_ORIGIN
+
+# Search engine referers ID - Pages - Hits
+BEGIN_SEREFERRALS 1
+baidu 2 2
+END_SEREFERRALS
+
+# External page referers - Pages - Hits
+# The 25 first Pages must be first (order not required for others)
+BEGIN_PAGEREFS 3
+https://securityheaders.com 3 3
+http://mail.mastime.ir/assets/index-BYN4pAyM.css 1 1
+http://mail.mastime.ir 0 2
+END_PAGEREFS
+
+# Search keyphrases - Number of search
+# The 10 first number of search must be first (order not required for others)
+BEGIN_SEARCHWORDS 0
+END_SEARCHWORDS
+
+# Search keywords - Number of search
+# The 25 first number of search must be first (order not required for others)
+BEGIN_KEYWORDS 0
+END_KEYWORDS
+
+# Errors - Hits - Bandwidth
+BEGIN_ERRORS 8
+301 2 1590
+503 3 843
+400 1 473
+405 1 150
+206 4 4516
+404 517 590287
+403 67 83214
+401 107 28093
+END_ERRORS
+
+# URL with 404 errors - Hits - Last URL referrer
+BEGIN_SIDER_404 149
+/config/bootstrap.properties 2 http://mastime.ir/
+/config/logback.xml 2 http://mastime.ir/
+/config/log4j2.xml 2 http://mail.mastime.ir/
+/config/database.yml 2 http://mastime.ir/
+/web/wp-includes/wlwmanifest.xml 5 -
+/config/httpd.conf 2 http://mail.mastime.ir/
+/api 7 -
+/.gitconfig 2 http://mastime.ir/
+/wp-includes/wlwmanifest.xml 5 -
+/Dockerfile 2 http://mail.mastime.ir/
+/deployment.yaml 2 http://mastime.ir/
+/index.php 1 -
+/config/secrets.yml 2 http://mastime.ir/
+/api/graphql 6 -
+/config/context.xml 2 http://mail.mastime.ir/
+/config/logstash.yml 2 http://mastime.ir/
+/config/tomcat-users.xml 2 http://mastime.ir/
+/README.md 2 http://mastime.ir/
+/public/index.php 1 -
+/config/credentials.yml.enc 2 http://mastime.ir/
+/settings.php 2 http://mastime.ir/
+/login 1 -
+/wordpress/wp-json/ 1 -
+/version 3 -
+/.aws/credentials 2 http://mastime.ir/
+/server-status 3 -
+/k8s/secret.yaml 2 http://mastime.ir/
+/database.php 1 http://mastime.ir/
+/cms/wp-json/ 1 -
+/sito/wp-includes/wlwmanifest.xml 5 -
+/test/wp-includes/wlwmanifest.xml 5 -
+/phpinfo 2 http://mastime.ir/
+/app-ads.txt 1 -
+/api/gql 6 -
+/wp/wp-json/ 1 -
+/config/application.properties 2 http://mastime.ir/
+/wp1/wp-includes/wlwmanifest.xml 5 -
+/app.js 2 http://mail.mastime.ir/
+/app/config/parameters.yml 1 http://mastime.ir/
+/config/redis.conf 2 http://mail.mastime.ir/
+/config/initializers/devise.rb 2 http://mastime.ir/
+/.docker/config.json 2 http://mastime.ir/
+/wp-json/ 1 -
+/login.action 3 -
+/.DS_Store 3 -
+/trace.axd 3 -
+/telescope/requests 3 -
+/config/mongod.conf 2 http://mail.mastime.ir/
+/ 155 -
+/___proxy_subdomain_whm/login 3 -
+/wp-config.php 2 http://mail.mastime.ir/
+/config/application-prod.properties 2 http://mastime.ir/
+/phpinfo.php 2 http://mastime.ir/
+/appsettings.json 2 http://mail.mastime.ir/
+/values.yaml 2 http://mail.mastime.ir/
+/portal/phpinfo.php 1 http://mastime.ir/
+/2019/wp-includes/wlwmanifest.xml 5 -
+/___proxy_subdomain_cpanel 3 -
+/config/server.xml 2 http://mastime.ir/
+/config/php.ini 2 http://mastime.ir/
+/debug/default/view 3 -
+/config/kibana.yml 2 http://mastime.ir/
+/ingress.yaml 2 http://mastime.ir/
+/shop/wp-includes/wlwmanifest.xml 5 -
+/kubernetes/secret.yaml 2 http://mastime.ir/
+/xyzabc999notexist 1 -
+/composer.json 2 http://mail.mastime.ir/
+/actuator/env 3 -
+/app 1 -
+/config/storage.yml 2 http://mastime.ir/
+/console/ 3 -
+/config/nginx.conf 2 http://mastime.ir/
+/api/public/faketoken123/reactions 1 http://mastime.ir/public/faketoken123
+/application.yml 1 http://mastime.ir/
+/config.js 2 http://mastime.ir/
+/config/log4j.properties 2 http://mastime.ir/
+/@vite/env 3 -
+/docker-compose.override.yml 2 http://mail.mastime.ir/
+/config/parameters.yml 2 http://mastime.ir/
+/2018/wp-includes/wlwmanifest.xml 5 -
+/config/my.cnf 2 http://mastime.ir/
+/site/wp-includes/wlwmanifest.xml 5 -
+/website/wp-includes/wlwmanifest.xml 5 -
+/security.txt 1 -
+/press/wp-json/ 1 -
+/ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application 3 -
+/admin 1 -
+/news/wp-json/ 1 -
+/web.config 2 http://mail.mastime.ir/
+/.well-known/ 1 -
+/api/public/faketoken123/state 1 http://mastime.ir/public/faketoken123
+/wordpress/wp-includes/wlwmanifest.xml 5 -
+/config/environments/production.rb 2 http://mail.mastime.ir/
+/config/redis.yml 2 http://mastime.ir/
+/wp/wp-includes/wlwmanifest.xml 5 -
+/xmlrpc.php 5 -
+/config/elasticsearch.yml 2 http://mail.mastime.ir/
+/api/session/properties 1 -
+/pinfo 2 http://mail.mastime.ir/
+/news/ 2 -
+/config.php 2 http://mail.mastime.ir/
+/config/prometheus.yml 2 http://mastime.ir/
+/public/ 1 -
+/.well-known/security.txt 1 -
+/.vscode/sftp.json 3 -
+/cms/wp-includes/wlwmanifest.xml 5 -
+/wordpress/ 2 -
+/about 3 -
+/api/v1/health 1 -
+/blog/wp-includes/wlwmanifest.xml 5 -
+/ads.txt 1 -
+/.aws/config 2 http://mastime.ir/
+/config/bootstrap.yml 2 http://mail.mastime.ir/
+/docker-compose.yml 1 http://mastime.ir/
+/config/puma.rb 2 http://mail.mastime.ir/
+/sellers.json 1 -
+/news/wp-includes/wlwmanifest.xml 5 -
+/config/mongoid.yml 2 http://mastime.ir/
+/config/web.xml 2 http://mail.mastime.ir/
+/blog/wp-json/ 1 -
+/robots.txt 4 -
+/site/wp-json/ 1 -
+/press/ 2 -
+/media/wp-includes/wlwmanifest.xml 5 -
+/config/application-dev.properties 2 http://mail.mastime.ir/
+/v2/_catalog 3 -
+/wp-login.php 8 -
+/server.js 1 http://mastime.ir/
+/config/initializers/secret_token.rb 2 http://mail.mastime.ir/
+/info.php 5 http://mail.mastime.ir/
+/config.json 3 -
+/s/3363e2334323e24343e29383/_/ 3 -
+/.git-credentials 2 http://mail.mastime.ir/
+/config/sidekiq.yml 2 http://mail.mastime.ir/
+/wp2/wp-includes/wlwmanifest.xml 5 -
+/cms/ 2 -
+/helm/values.yaml 2 http://mastime.ir/
+/config/grafana.ini 2 http://mastime.ir/
+/blog/ 2 -
+/site/ 2 -
+/.dockerignore 2 http://mastime.ir/
+/health 1 -
+/service.yaml 2 http://mastime.ir/
+/wp/ 2 -
+/config/master.key 2 http://mail.mastime.ir/
+/graphql/api 3 -
+/graphql 3 -
+/server 3 -
+/db.php 1 http://mastime.ir/
+END_SIDER_404
+
+# Host - Pages - Hits - Bandwidth - Last visit date - [Start date of last visit] - [Last page of last visit]
+# [Start date of last visit] and [Last page of last visit] are saved only if session is not finished
+# The 25 first Hits must be first (order not required for others)
+BEGIN_VISITOR 98
+157.245.36.108 25 25 17574 20261026063246
+167.99.210.137 25 25 17574 20261026063246
+206.189.19.19 25 25 17574 20261026063247
+185.105.123.132 18 29 203877 20261025135158
+185.105.123.238 17 29 556946 20261024072639
+37.254.174.113 7 9 223872 20261023204342
+159.89.92.27 4 4 4102 20261025063927
+23.22.243.211 3 3 3297 20261029081310
+89.44.243.54 3 3 192 20261014124729
+34.254.109.160 3 3 2145 20261022125449
+37.255.190.5 3 9 587679 20261028193811
+3.139.242.79 2 2 2192 20261031122413
+34.34.225.169 2 4 221461 20261023185336
+62.210.172.244 2 4 111135 20261026132253
+5.218.30.175 2 2 294 20261024070644
+5.219.154.129 2 4 221572 20261023015049
+23.178.112.210 2 2 174 20261014124902
+5.212.182.36 2 4 285697 20261031144338
+185.139.34.189 2 5 759743 20261021192450
+43.98.174.94 2 2 1844 20261023042923
+185.107.248.252 2 4 221572 20261024043052
+66.225.209.55 2 2 0 20261016171126
+52.13.47.80 2 2 174 20261014124902
+34.96.49.163 2 4 221461 20261023185334
+54.165.121.143 2 2 1430 20261027161411
+113.30.193.204 1 2 102704 20261022124952
+5.183.90.192 1 2 102704 20261022122227
+168.144.174.108 1 1 715 20261025023358
+124.156.183.84 1 1 1096 20261030091751
+66.132.195.73 1 1 715 20261022214543
+34.198.189.65 1 1 715 20261025050725
+3.145.55.11 1 1 87 20261014124902
+185.140.173.112 1 2 102704 20261023185207
+34.34.253.125 1 1 604 20261022122441
+5.183.90.229 1 2 102704 20261022121857
+34.34.253.69 1 3 110309 20261022125502
+129.226.155.16 1 1 1096 20261030023537
+16.147.239.70 1 1 87 20261014124903
+48.46.108.83 1 2 102704 20261022124952
+195.64.119.154 1 1 715 20261023185201
+45.139.11.172 1 1 8 20261014065742
+34.34.253.121 0 1 7100 
+204.101.161.15 1 1 715 20261026200851
+66.132.172.177 1 1 1096 20261030044500
+34.34.253.71 1 3 110309 20261022130035
+194.26.202.94 1 2 102704 20261023185333
+36.99.136.132 1 2 102704 20261028032838
+66.132.172.190 1 1 1096 20261029174558
+194.26.202.211 1 2 102704 20261023185200
+158.173.154.8 1 1 1129 20261022111156
+23.178.112.213 1 1 87 20261014124901
+34.34.253.124 0 1 97925 
+195.64.125.222 1 2 102704 20261022130550
+195.64.119.132 1 2 102704 20261022122225
+142.93.7.82 1 1 715 20261024141148
+165.154.120.223 1 1 715 20261025140752
+5.183.89.101 1 2 102704 20261022124954
+195.64.119.91 1 2 102704 20261023185325
+195.64.119.168 1 2 102704 20261023185325
+221.238.130.234 1 1 951 20261031002735
+195.64.124.171 1 2 102704 20261023185325
+34.34.253.65 1 1 604 20261022122440
+34.34.253.73 0 1 97925 
+5.183.88.178 1 2 102704 20261023185155
+34.34.253.237 0 1 97925 
+184.197.118.44 1 1 715 20261027161411
+79.127.132.17 1 1 2130 20261031182456
+178.16.54.93 1 1 1129 20261026211901
+147.182.175.226 1 1 1096 20261031092155
+54.174.104.1 1 1 1099 20261029081310
+34.96.52.69 1 3 110309 20261022122417
+146.190.222.253 1 1 715 20261028051111
+66.132.195.115 1 1 715 20261023033427
+34.34.253.107 0 1 97925 
+16.16.64.115 1 1 87 20261014124902
+5.183.88.237 1 2 102704 20261023185333
+66.132.224.223 1 1 715 20261028045611
+77.113.180.43 1 1 87 20261014124902
+36.99.136.131 1 2 118868 20261028032839
+13.250.100.126 1 1 87 20261014124903
+106.63.26.147 1 1 2130 20261030093028
+66.132.195.80 1 1 715 20261022204810
+13.48.49.119 1 1 87 20261014124902
+36.99.136.135 1 1 715 20261028032837
+221.239.90.67 1 1 951 20261030192408
+195.64.115.86 1 2 102704 20261022124953
+195.64.119.127 1 2 102704 20261022122226
+13.212.1.227 1 1 87 20261014124903
+195.64.119.134 1 2 102704 20261023185325
+194.26.202.182 1 2 102704 20261023185154
+195.64.115.102 1 2 102704 20261023185333
+195.64.115.161 1 2 102704 20261023185200
+13.58.48.254 1 1 87 20261014124902
+34.34.253.227 0 1 7100 
+34.96.52.13 1 3 110309 20261022125459
+47.129.197.177 1 1 87 20261014124903
+13.50.241.199 1 1 87 20261014124901
+66.132.159.114 1 1 715 20261022220444
+END_VISITOR
+
+# Date - Pages - Hits - Bandwidth - Visits
+BEGIN_DAY 13
+20261014 19 19 1505 15
+20261016 2 2 0 1
+20261021 2 5 759743 1
+20261022 22 43 1673074 20
+20261023 29 51 2229113 20
+20261024 22 36 779527 4
+20261025 25 36 210124 6
+20261026 79 81 165701 6
+20261027 3 3 2145 2
+20261028 9 17 812495 8
+20261029 4 4 4393 3
+20261030 6 6 7465 6
+20261031 6 8 290970 5
+END_DAY
+
+# Session range - Number of visits
+BEGIN_SESSION 5
+15mn-30mn 1
+30s-2mn 5
+5mn-15mn 1
+1h+ 1
+0s-30s 89
+END_SESSION
+
+# URL - Pages - Bandwidth - Entry - Exit
+# The 25 first Pages must be first (order not required for others)
+BEGIN_SIDER 48
+/ 73 54857 49 38
+/api/auth/login 17 5480 2 3
+/rooms 11 5005 2 4
+/assets/Vazirmatn_wght_-BeciDpKm.woff2 8 889216 1 5
+/login 6 4332 4 4
+/register 5 3242 5 4
+/.well-known/acme-challenge/1iAWod3rH9IitfSOBJQuep041LNUvMg3t-1E4FDn4Ik 5 435 5 3
+/.well-known/acme-challenge/ov-58yHaHNLtxuGvlrLt-AoaAeJQRZXHZEb2j7wBIKE 5 435 4 5
+/.well-known/acme-challenge/INTq5tAJeOOIza3HVAPUJ_ZalvqsnZDqAU9MuKzsIr4 5 435 4 5
+/about 4 2860 1 1
+/sitemap.xml 4 3274 3 4
+/recover 4 2638 4 4
+/v2/_catalog 3 2145 0 0
+/api/auth/register 3 960 0 1
+/debug/default/view 3 2145 0 3
+/___proxy_subdomain_cpanel 3 2145 0 0
+/ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application 3 2145 0 0
+/___proxy_subdomain_whm/login 3 2145 0 0
+/telescope/requests 3 2145 0 0
+/trace.axd 3 2145 0 0
+/.DS_Store 3 2145 0 0
+/login.action 3 2145 0 0
+/@vite/env 3 2145 0 0
+/.vscode/sftp.json 3 2145 0 0
+/server-status 3 2145 0 0
+/manifest.json 1 715 1 1
+/Jt1u1dW7SGkVFnhs2ZLt.php 1 8 1 1
+/admin 1 715 1 1
+/.well-known/acme-challenge/2_QCT28_CA4ZKP6HTQXV-7CXMBO-U00I 1 64 1 0
+/this-route-does-not-exist-xyz 1 715 1 1
+/wp-json/batch/v1 2 2258 1 0
+/dashboard 1 715 1 1
+/public/faketoken123 1 715 1 1
+/openapi.json 1 715 1 1
+/docs 1 715 1 1
+/.well-known/acme-challenge/4HYDJC9WPZVJ25TDPXVOKI9U7ZB0GOL0 1 64 0 0
+/wp-login.php 2 1430 2 2
+/.well-known/acme-challenge/NUO8V4YD4OJJTIMP_H8BXGXVNK9AOL-3 1 64 0 1
+/help 1 715 1 1
+/graphql 3 2145 0 0
+/graphql/api 3 2145 0 0
+/server 3 2145 0 0
+/composer.json 2 1430 0 1
+/actuator/env 3 2145 0 0
+/config.json 3 2145 0 0
+/info.php 3 2145 0 0
+/s/3363e2334323e24343e29383/_/ 3 2145 0 0
+/console/ 3 2145 0 0
+END_SIDER
+
+# Payload Range - Payload Frequency
+BEGIN_FILESIZE 7
+5K+ 78
+500-1K 142
+44-100 18
+2K-5K 2
+1K-2K 621
+100-500 182
+0-44 47
+END_FILESIZE
+
+# Request Time Range - Request Time Frequency
+BEGIN_REQUESTTIME 0
+END_REQUESTTIME
