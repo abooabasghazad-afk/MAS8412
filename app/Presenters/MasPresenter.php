@@ -121,6 +121,7 @@ class MasPresenter
             'name' => $room->name,
             'description' => $room->description,
             'capacity' => $room->capacity,
+            'room_format' => $room->room_format,
             'recording_enabled' => $room->recording_enabled,
             'live_files_enabled' => $room->live_files_enabled,
             'speaker_mode_enabled' => $room->speaker_mode_enabled,

@@ -1,2 +1,7 @@
 # طبق درخواست صریح کاربر، تمام فایل‌های سایت بدون استثنا آپلود می‌شوند.
 # هیچ الگویی در این فایل نادیده گرفته نمی‌شود.
+
+# Local frontend build artifacts
+/frontend/node_modules/
+/frontend/dist/
+/.cache/

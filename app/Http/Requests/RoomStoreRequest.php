@@ -21,6 +21,7 @@ class RoomStoreRequest extends MasFormRequest
             // سقف اسکیما ۱۰۰۰ است؛ بازهٔ واقعی سرور در RoomService::validateCapacity اعمال می‌شود (B-05).
             'name' => ['required', 'string', 'min:1', 'max:160'],
             'capacity' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'room_format' => ['sometimes', 'required', Rule::in(['custom', 'debate', 'election', 'presentation', 'class', 'brainstorm'])],
             'description' => ['nullable', 'string', 'max:20000'],
             'recording_enabled' => ['nullable', 'boolean'],
             'live_files_enabled' => ['nullable', 'boolean'],

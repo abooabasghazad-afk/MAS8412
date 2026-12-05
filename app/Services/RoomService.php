@@ -314,14 +314,15 @@ class RoomService
                 'owner_id' => $lockedOwner->id,
                 'name' => Mas::normalizePersianText($data['name']),
                 'capacity' => $capacity,
+                'room_format' => $data['room_format'] ?? 'custom',
                 'description' => Mas::normalizePersianText($data['description'] ?? ''),
                 'recording_enabled' => (bool) ($data['recording_enabled'] ?? false) && ! $speakerMode,
                 'live_files_enabled' => (bool) ($data['live_files_enabled'] ?? false),
                 'speaker_mode_enabled' => $speakerMode,
                 'speaker_uploads_enabled' => $speakerMode && (bool) ($data['speaker_uploads_enabled'] ?? false),
-                'timing_mode' => in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global',
+                'timing_mode' => in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? ($data['timing_mode'] ?? 'global') : 'global',
                 'global_seconds' => max(10, min(86400, (int) ($data['global_seconds'] ?? 300))),
-                'order_mode' => in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual',
+                'order_mode' => in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? ($data['order_mode'] ?? 'manual') : 'manual',
                 'storage_used_bytes' => 0,
                 'public_enabled' => $publicEnabled,
                 'public_token' => $publicEnabled ? $this->security->generatePublicToken() : null,
@@ -435,6 +436,7 @@ class RoomService
             $capacity = $this->validateCapacity((int) $data['capacity']);
             $now = Mas::nowMs();
 
+            $room->room_format = $data['room_format'] ?? $room->room_format;
             $room->name = Mas::normalizePersianText($data['name']);
             $room->description = Mas::normalizePersianText($data['description'] ?? '');
             // در حالت سخنران ضبط روی دستگاه خود سخنران است؛ ضبط دوم روی دستگاه مالک هرگز شروع نمی‌شود.
@@ -444,9 +446,9 @@ class RoomService
             if (($data['speaker_uploads_enabled'] ?? null) !== null) {
                 $room->speaker_uploads_enabled = (bool) $data['speaker_uploads_enabled'];
             }
-            $room->timing_mode = in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global';
+            $room->timing_mode = in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? ($data['timing_mode'] ?? 'global') : 'global';
             $room->global_seconds = max(10, min(86400, (int) ($data['global_seconds'] ?? 300)));
-            $room->order_mode = in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual';
+            $room->order_mode = in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? ($data['order_mode'] ?? 'manual') : 'manual';
 
             $speakers = $room->speakers()->get()->all();
             if ($targetSpeakerMode) {

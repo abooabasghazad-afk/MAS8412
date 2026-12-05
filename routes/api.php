@@ -7,7 +7,9 @@ use App\Http\Controllers\Api\RecordingController;
 use App\Http\Controllers\Api\RoomController;
 use App\Http\Controllers\Api\SpeakerAccessController;
 use App\Http\Controllers\Api\SpeakerController;
+use App\Http\Controllers\Api\SpeakerImportController;
 use App\Http\Controllers\Api\TimerController;
+use App\Http\Controllers\Api\SupportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,6 +51,7 @@ Route::middleware('mas.auth')->prefix('rooms')->group(function (): void {
     Route::get('/{roomId}/report/pdf', [RoomController::class, 'reportPdf']);
     Route::post('/{roomId}/reactions/toggle', [RoomController::class, 'toggleReactions']);
 
+    Route::post('/{roomId}/speakers/import', [SpeakerImportController::class, 'store']);
     Route::post('/{roomId}/speakers', [SpeakerController::class, 'store']);
     Route::put('/{roomId}/speakers/{speakerId}', [SpeakerController::class, 'update']);
     Route::delete('/{roomId}/speakers/{speakerId}', [SpeakerController::class, 'destroy']);
@@ -87,8 +90,17 @@ Route::prefix('public/{token}')->group(function (): void {
     });
 });
 
+// Private user-to-admin support conversations.
+Route::middleware('mas.auth')->prefix('support')->group(function (): void {
+    Route::get('/messages', [SupportController::class, 'myMessages']);
+    Route::post('/messages', [SupportController::class, 'sendMyMessage']);
+});
+
 // ── پنل مدیریت ───────────────────────────────────────────────────────────
 Route::middleware(['mas.auth', 'mas.admin'])->prefix('admin')->group(function (): void {
+    Route::get('/support', [SupportController::class, 'conversations']);
+    Route::get('/support/{userId}', [SupportController::class, 'adminMessages']);
+    Route::post('/support/{userId}', [SupportController::class, 'adminSend']);
     Route::get('/stats', [AdminController::class, 'stats']);
     Route::get('/users', [AdminController::class, 'users']);
     Route::post('/users/{userId}/toggle-active', [AdminController::class, 'toggleUserActive']);
