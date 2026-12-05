@@ -9,6 +9,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RecoverPasswordRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Http\Requests\UserSettingsRequest;
 use App\Presenters\MasPresenter;
 use App\Services\AuthService;
 use App\Services\SecurityService;
@@ -140,9 +141,26 @@ class AuthController extends Controller
             job: $data['job'] ?? '',
             timezone: $data['timezone'] ?? '',
             calendar: $data['calendar'] ?? '',
+            preferredLanguage: $data['preferred_language'] ?? '',
+            theme: $data['theme'] ?? '',
         );
 
         return response()->json(['ok' => true, 'user' => MasPresenter::user($user)]);
+    }
+
+    /** ذخیرهٔ تنظیمات کاربر در پروفایل (DB). */
+    public function settings(UserSettingsRequest $request): JsonResponse
+    {
+        $user = $this->authService->updateSettings(
+            $request->attributes->get('mas_user'),
+            $request->validated(),
+        );
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'تنظیمات ذخیره شد.',
+            'user' => MasPresenter::user($user),
+        ]);
     }
 
     public function changePassword(ChangePasswordRequest $request): JsonResponse

@@ -7,6 +7,7 @@ use App\Exceptions\ValidationAppError;
 use App\Models\AuthSession;
 use App\Models\User;
 use App\Support\Mas;
+use App\Support\SiteConfig;
 use App\Support\Settings;
 use Illuminate\Support\Facades\DB;
 
@@ -39,6 +40,9 @@ class AuthService
         string $ip = '',
         string $userAgent = '',
     ): User {
+        if (! SiteConfig::registrationEnabled()) {
+            throw new ValidationAppError('ثبت‌نام در حال حاضر غیرفعال است.');
+        }
         if ($ip !== '') {
             RateLimiter::checkAndIncrement(
                 "register:ip:{$ip}",
@@ -380,7 +384,15 @@ class AuthService
         string $job,
         string $timezone,
         string $calendar,
+        string $preferredLanguage = '',
+        string $theme = '',
     ): User {
+        if (in_array($preferredLanguage, ['fa', 'en', 'ar'], true)) {
+            $user->preferred_language = $preferredLanguage;
+        }
+        if (in_array($theme, ['light', 'dark', 'system'], true)) {
+            $user->theme = $theme;
+        }
         $user->account_name = Mas::normalizePersianText($accountName);
         $user->age = $age;
         $user->job = Mas::normalizePersianText($job);
@@ -391,6 +403,64 @@ class AuthService
             $user->calendar = $calendar;
         }
         $user->profile_completed = true;
+        $user->updated_at_ms = Mas::nowMs();
+        $user->save();
+
+        return $user;
+    }
+
+    /**
+     * ذخیرهٔ تنظیمات کاربر در پروفایل (DB) — تم، زبان، اعلان‌ها، پیش‌فرض اتاق، حریم خصوصی.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function updateSettings(User $user, array $data): User
+    {
+        if (isset($data['preferred_language']) && in_array($data['preferred_language'], ['fa', 'en', 'ar'], true)) {
+            $user->preferred_language = $data['preferred_language'];
+        }
+        if (isset($data['theme']) && in_array($data['theme'], ['light', 'dark', 'system'], true)) {
+            $user->theme = $data['theme'];
+        }
+        if (array_key_exists('notifications_enabled', $data)) {
+            $user->notifications_enabled = (bool) $data['notifications_enabled'];
+        }
+        if (array_key_exists('calendar', $data) && in_array($data['calendar'], ['jalali', 'gregorian'], true)) {
+            $user->calendar = $data['calendar'];
+        }
+        if (array_key_exists('timezone', $data) && in_array($data['timezone'], timezone_identifiers_list(), true)) {
+            $user->timezone = $data['timezone'];
+        }
+        if (isset($data['room_defaults']) && is_array($data['room_defaults'])) {
+            $defaults = [];
+            $source = $data['room_defaults'];
+            if (isset($source['capacity'])) {
+                $defaults['capacity'] = max(1, min(1000, (int) $source['capacity']));
+            }
+            if (isset($source['global_seconds'])) {
+                $defaults['global_seconds'] = max(10, min(86400, (int) $source['global_seconds']));
+            }
+            if (isset($source['timing_mode']) && in_array($source['timing_mode'], ['global', 'individual'], true)) {
+                $defaults['timing_mode'] = $source['timing_mode'];
+            }
+            if (isset($source['order_mode']) && in_array($source['order_mode'], ['manual', 'alpha', 'age'], true)) {
+                $defaults['order_mode'] = $source['order_mode'];
+            }
+            if (isset($source['room_mode']) && in_array($source['room_mode'], ['debate', 'election', 'presentation', 'class', 'brainstorming', 'custom'], true)) {
+                $defaults['room_mode'] = $source['room_mode'];
+            }
+            if (isset($source['public_enabled'])) {
+                $defaults['public_enabled'] = (bool) $source['public_enabled'];
+            }
+            if (isset($source['recording_enabled'])) {
+                $defaults['recording_enabled'] = (bool) $source['recording_enabled'];
+            }
+            if (isset($source['live_files_enabled'])) {
+                $defaults['live_files_enabled'] = (bool) $source['live_files_enabled'];
+            }
+            $user->room_defaults = $defaults;
+        }
+
         $user->updated_at_ms = Mas::nowMs();
         $user->save();
 

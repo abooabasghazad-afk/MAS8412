@@ -8,6 +8,8 @@ use App\Http\Middleware\AuthenticateSpeakerDevice;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\MasCsrfMiddleware;
 use App\Http\Middleware\SecurityHeadersMiddleware;
+use App\Http\Middleware\SetLocaleMiddleware;
+use App\Support\I18n;
 use App\Providers\AppServiceProvider;
 use Illuminate\Auth\AuthServiceProvider;
 use Illuminate\Broadcasting\BroadcastServiceProvider;
@@ -79,6 +81,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->append(SecurityHeadersMiddleware::class);
+        $middleware->append(SetLocaleMiddleware::class);
         $middleware->append(MasCsrfMiddleware::class);
         $middleware->append(ApiRateLimitMiddleware::class);
         $middleware->alias([
@@ -107,7 +110,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     $safeErrors[] = [
                         'type' => 'validation_error',
                         'loc' => ['body', (string) $field],
-                        'msg' => (string) $message,
+                        'msg' => I18n::translate((string) $message),
                     ];
                 }
             }
@@ -115,7 +118,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'ok' => false,
                 'error' => [
                     'code' => 'VALIDATION_ERROR',
-                    'message' => "اطلاعات ارسالی نامعتبر است: {$firstMessage}",
+                    'message' => I18n::translate('اطلاعات ارسالی نامعتبر است: '.$firstMessage),
                     'details' => [
                         'field' => $firstField !== null ? "body -> {$firstField}" : '',
                         'errors' => $safeErrors,
@@ -130,7 +133,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'ok' => false,
                     'error' => [
                         'code' => 'DATA_CONFLICT',
-                        'message' => 'دادهٔ ارسالی با وضعیت فعلی سامانه تداخل دارد. لطفاً دوباره تلاش کنید.',
+                        'message' => I18n::translate('دادهٔ ارسالی با وضعیت فعلی سامانه تداخل دارد. لطفاً دوباره تلاش کنید.'),
                         'details' => [],
                     ],
                 ], 409);
@@ -140,7 +143,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'ok' => false,
                     'error' => [
                         'code' => 'DATABASE_UNAVAILABLE',
-                        'message' => 'دیتابیس سامانه در دسترس نیست یا هنوز آماده نشده است. لطفاً چند لحظه بعد دوباره تلاش کنید.',
+                        'message' => I18n::translate('دیتابیس سامانه در دسترس نیست یا هنوز آماده نشده است. لطفاً چند لحظه بعد دوباره تلاش کنید.'),
                         'details' => [],
                     ],
                 ], 503);
@@ -149,7 +152,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'ok' => false,
                 'error' => [
                     'code' => 'DATABASE_ERROR',
-                    'message' => 'خطایی در پردازش دیتابیس رخ داد. لطفاً دوباره تلاش کنید.',
+                    'message' => I18n::translate('خطایی در پردازش دیتابیس رخ داد. لطفاً دوباره تلاش کنید.'),
                     'details' => [],
                 ],
             ], 500);
@@ -159,7 +162,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'ok' => false,
                 'error' => [
                     'code' => 'HTTP_404',
-                    'message' => 'صفحه یا منبع مورد نظر یافت نشد.',
+                    'message' => I18n::translate('صفحه یا منبع مورد نظر یافت نشد.'),
                     'details' => [],
                 ],
             ], 404);
@@ -169,7 +172,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'ok' => false,
                 'error' => [
                     'code' => 'HTTP_404',
-                    'message' => 'صفحه یا منبع مورد نظر یافت نشد.',
+                    'message' => I18n::translate('صفحه یا منبع مورد نظر یافت نشد.'),
                     'details' => [],
                 ],
             ], 404);
@@ -180,6 +183,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($status === 404) {
                 $message = 'صفحه یا منبع مورد نظر یافت نشد.';
             }
+            $message = I18n::translate($message);
             return response()->json([
                 'ok' => false,
                 'error' => [
@@ -194,7 +198,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'ok' => false,
                 'error' => [
                     'code' => 'INTERNAL_SERVER_ERROR',
-                    'message' => 'خطای داخلی سرور رخ داده است. لطفاً بعداً تلاش کنید.',
+                    'message' => I18n::translate('خطای داخلی سرور رخ داده است. لطفاً بعداً تلاش کنید.'),
                     'details' => [],
                 ],
             ], 500);

@@ -26,6 +26,8 @@ class Room extends Model
         'created_at_ms' => 'integer',
         'updated_at_ms' => 'integer',
         'version' => 'integer',
+        'screen_share_enabled' => 'boolean',
+        'mode_config' => 'array',
     ];
 
     public function owner(): BelongsTo
@@ -51,5 +53,20 @@ class Room extends Model
     public function recordingSessions(): HasMany
     {
         return $this->hasMany(RecordingSession::class, 'room_id');
+    }
+
+    public function votes(): HasMany
+    {
+        return $this->hasMany(RoomVote::class, 'room_id');
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(RoomQuestion::class, 'room_id')->orderByDesc('created_at_ms');
+    }
+
+    public function screenShareSessions(): HasMany
+    {
+        return $this->hasMany(ScreenShareSession::class, 'room_id');
     }
 }

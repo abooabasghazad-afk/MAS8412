@@ -95,6 +95,12 @@ return [
     // اتاق عمومی
     'public_state_max_age_seconds' => (int) env('MAS_PUBLIC_STATE_MAX_AGE_SECONDS', 2),
 
+    // اشتراک صفحه (WebRTC) — TURN اختیاری؛ بدون آن هم در شبکهٔ محلی کار می‌کند.
+    'rtc_stun_url' => env('MAS_STUN_URL', 'stun:stun.l.google.com:19302'),
+    'rtc_turn_url' => env('MAS_TURN_URL', ''),
+    'rtc_turn_username' => env('MAS_TURN_USERNAME', ''),
+    'rtc_turn_credential' => env('MAS_TURN_CREDENTIAL', ''),
+
     // نگهداری پس‌زمینه
     'maintenance_enabled' => (bool) env('MAS_MAINTENANCE_ENABLED', true),
     'maintenance_interval_seconds' => (int) env('MAS_MAINTENANCE_INTERVAL_SECONDS', 300),
