@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Support\I18n;
 use Exception;
 
 /**
@@ -47,7 +48,7 @@ class AppError extends Exception
             'ok' => false,
             'error' => [
                 'code' => $this->errorCode,
-                'message' => $this->errorMessage,
+                'message' => I18n::translate($this->errorMessage),
                 'details' => $this->details,
             ],
         ];

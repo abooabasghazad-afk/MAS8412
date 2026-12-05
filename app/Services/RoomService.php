@@ -17,6 +17,7 @@ use App\Models\SpeakerTimerState;
 use App\Models\SpeechFile;
 use App\Models\User;
 use App\Services\Storage\StorageBackend;
+use App\Support\RoomModes;
 use App\Support\Mas;
 use App\Support\Settings;
 use Illuminate\Support\Facades\DB;
@@ -310,6 +311,11 @@ class RoomService
             $speakerMode = (bool) ($data['speaker_mode_enabled'] ?? false);
             $publicEnabled = (bool) ($data['public_enabled'] ?? false);
 
+            $roomMode = in_array($data['room_mode'] ?? 'custom', RoomModes::ALL, true) ? $data['room_mode'] : 'custom';
+            $modeConfig = RoomModes::normalizeConfig($roomMode, $data['mode_config'] ?? null);
+            $screenShare = RoomModes::ensureScreenShare($roomMode, $modeConfig, (bool) ($data['screen_share_enabled'] ?? false));
+            $modeConfig['screen_share'] = $screenShare;
+
             $room = Room::create([
                 'owner_id' => $lockedOwner->id,
                 'name' => Mas::normalizePersianText($data['name']),
@@ -322,6 +328,10 @@ class RoomService
                 'timing_mode' => in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global',
                 'global_seconds' => max(10, min(86400, (int) ($data['global_seconds'] ?? 300))),
                 'order_mode' => in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual',
+                'room_mode' => $roomMode,
+                'custom_mode_label' => $roomMode === 'custom' ? mb_substr(trim((string) ($data['custom_mode_label'] ?? '')), 0, 120) : '',
+                'mode_config' => $modeConfig,
+                'screen_share_enabled' => $screenShare,
                 'storage_used_bytes' => 0,
                 'public_enabled' => $publicEnabled,
                 'public_token' => $publicEnabled ? $this->security->generatePublicToken() : null,
@@ -447,6 +457,19 @@ class RoomService
             $room->timing_mode = in_array($data['timing_mode'] ?? 'global', ['global', 'individual'], true) ? $data['timing_mode'] : 'global';
             $room->global_seconds = max(10, min(86400, (int) ($data['global_seconds'] ?? 300)));
             $room->order_mode = in_array($data['order_mode'] ?? 'manual', ['manual', 'alpha', 'age'], true) ? $data['order_mode'] : 'manual';
+
+            $roomMode = in_array($data['room_mode'] ?? $room->room_mode, RoomModes::ALL, true)
+                ? ($data['room_mode'] ?? $room->room_mode)
+                : ($room->room_mode ?: 'custom');
+            $modeConfig = RoomModes::normalizeConfig($roomMode, $data['mode_config'] ?? $room->mode_config);
+            $screenShare = RoomModes::ensureScreenShare($roomMode, $modeConfig, (bool) ($data['screen_share_enabled'] ?? $room->screen_share_enabled));
+            $modeConfig['screen_share'] = $screenShare;
+            $room->room_mode = $roomMode;
+            $room->custom_mode_label = $roomMode === 'custom'
+                ? mb_substr(trim((string) ($data['custom_mode_label'] ?? $room->custom_mode_label ?? '')), 0, 120)
+                : '';
+            $room->mode_config = $modeConfig;
+            $room->screen_share_enabled = $screenShare;
 
             $speakers = $room->speakers()->get()->all();
             if ($targetSpeakerMode) {

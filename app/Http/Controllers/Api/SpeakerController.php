@@ -53,6 +53,8 @@ class SpeakerController extends Controller
             age: $data['age'] ?? null,
             description: $data['description'] ?? '',
             speakingSeconds: $data['speaking_seconds'] ?? null,
+            team: $data['team'] ?? '',
+            isCandidate: (bool) ($data['is_candidate'] ?? false),
         );
         if ($room->speaker_mode_enabled) {
             $this->roomService->ensureSpeakerCode($room, $speaker);
@@ -78,6 +80,8 @@ class SpeakerController extends Controller
             age: $data['age'] ?? null,
             description: $data['description'] ?? '',
             speakingSeconds: $data['speaking_seconds'] ?? null,
+            team: $data['team'] ?? '',
+            isCandidate: (bool) ($data['is_candidate'] ?? false),
         );
 
         return response()->json(['ok' => true, 'speaker' => MasPresenter::speaker($updated)]);

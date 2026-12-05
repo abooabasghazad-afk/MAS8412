@@ -13,6 +13,7 @@ class SpeakerUpdateRequest extends MasFormRequest
             'name' => Mas::normalizePersianText((string) $this->input('name', '')),
             'description' => Mas::normalizePersianText((string) $this->input('description', '')),
             'gender' => strtolower(trim((string) $this->input('gender', ''))),
+            'team' => trim((string) $this->input('team', '')),
         ]);
     }
 
@@ -24,6 +25,8 @@ class SpeakerUpdateRequest extends MasFormRequest
             'age' => ['nullable', 'integer', 'min:1', 'max:120'],
             'description' => ['nullable', 'string', 'max:20000'],
             'speaking_seconds' => ['nullable', 'integer', 'min:10', 'max:86400'],
+            'team' => ['nullable', 'string', 'max:64'],
+            'is_candidate' => ['nullable', 'boolean'],
         ];
     }
 }

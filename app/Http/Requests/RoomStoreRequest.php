@@ -30,6 +30,19 @@ class RoomStoreRequest extends MasFormRequest
             'global_seconds' => ['nullable', 'integer', 'min:10', 'max:86400'],
             'order_mode' => ['nullable', Rule::in(['manual', 'alpha', 'age'])],
             'public_enabled' => ['nullable', 'boolean'],
+            'room_mode' => ['nullable', Rule::in(['debate', 'election', 'presentation', 'class', 'brainstorming', 'custom'])],
+            'custom_mode_label' => ['nullable', 'string', 'max:120'],
+            'mode_config' => ['nullable', 'array'],
+            'mode_config.timer_enabled' => ['nullable', 'boolean'],
+            'mode_config.rebuttal_enabled' => ['nullable', 'boolean'],
+            'mode_config.rebuttal_seconds' => ['nullable', 'integer', 'min:0', 'max:86400'],
+            'mode_config.teams' => ['nullable', 'array', 'max:8'],
+            'mode_config.teams.*' => ['nullable', 'string', 'max:64'],
+            'mode_config.voting_enabled' => ['nullable', 'boolean'],
+            'mode_config.questions_enabled' => ['nullable', 'boolean'],
+            'mode_config.attendance_enabled' => ['nullable', 'boolean'],
+            'mode_config.screen_share' => ['nullable', 'boolean'],
+            'screen_share_enabled' => ['nullable', 'boolean'],
         ];
     }
 }
