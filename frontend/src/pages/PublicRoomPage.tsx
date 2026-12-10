@@ -10,6 +10,7 @@ import { FloatingReactions } from '../components/FloatingReactions';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { t } from '../i18n';
 import { PublicInteractionPanel } from '../components/PublicInteractionPanel';
+import { Logo } from '../components/Logo';
 
 const REACTIONS = [
 { key: 'heart', label: '❤️' },
@@ -514,9 +515,7 @@ export const PublicRoomPage: React.FC = () => {
       {/* سربرگ تماشاگر */}
       <header className="px-6 py-4 bg-slate-950/70 backdrop-blur-md border-b border-slate-800 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-3">
-          <span className="w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-lg shadow-md shadow-blue-600/30">{t("مـاس")}
-
-          </span>
+          <Logo size={38} withText={false} />
           <div>
             <h1 className="text-base font-extrabold text-white leading-tight">{state.room_name}</h1>
             <span className="text-[11px] text-slate-400">{t("صفحهٔ زندهٔ تماشاگران")}</span>

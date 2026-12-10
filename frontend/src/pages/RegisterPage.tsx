@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { t } from '../i18n';
+import { Logo } from '../components/Logo';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
@@ -75,9 +76,7 @@ export const RegisterPage: React.FC = () => {
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 bg-gradient-to-b from-blue-50/50 to-white dark:from-slate-950 dark:to-slate-900 transition-colors">
       <div className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-blue-900/5 dark:shadow-black/40 border border-gray-100 dark:border-slate-800 p-8 space-y-6 transition-colors">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl font-black mx-auto shadow-lg shadow-blue-600/30">{t("مـاس")}
-
-          </div>
+          <Logo size={56} tagline={t('مدیریت زمان سخنرانی')} className="justify-center" />
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">{t("ساخت حساب کاربری جدید")}</h2>
           <p className="text-sm text-gray-500 dark:text-slate-400">{t("برای شروع مدیریت زمان‌بندی سخنرانی‌ها ثبت‌نام کنید")}</p>
         </div>

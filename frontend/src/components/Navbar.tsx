@@ -5,6 +5,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { GuideTourModal } from './GuideTourModal';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { t } from '../i18n';
+import { Logo } from './Logo';
 
 export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
@@ -22,12 +23,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <Link to="/" className="flex items-center gap-2 group">
-              <span className="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-xl shadow-md shadow-blue-600/30 group-hover:scale-105 transition-transform">{t("مـاس")}
-
-              </span>
-              <span className="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight hidden sm:inline">{t("مدیریت زمان سخنرانی")}
-
-              </span>
+              <Logo size={34} tagline={t('مدیریت زمان سخنرانی')} />
             </Link>
 
             {user &&
