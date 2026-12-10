@@ -28,6 +28,10 @@ class MasPresenter
             'is_active' => $user->is_active,
             'timezone' => $user->timezone,
             'calendar' => $user->calendar,
+            'preferred_language' => $user->preferred_language ?? 'fa',
+            'theme' => $user->theme ?? 'dark',
+            'notifications_enabled' => (bool) ($user->notifications_enabled ?? true),
+            'room_defaults' => $user->room_defaults ?? new \stdClass(),
             'storage_used_bytes' => $user->storage_used_bytes,
             'created_at_ms' => $user->created_at_ms,
             'has_recovery_code' => ! empty($user->recovery_code_hash),
@@ -82,6 +86,8 @@ class MasPresenter
             'gender' => $speaker->gender,
             'age' => $speaker->age,
             'description' => $speaker->description,
+            'team' => $speaker->team ?? '',
+            'is_candidate' => (bool) ($speaker->is_candidate ?? false),
             'speaking_seconds' => $speaker->speaking_seconds,
             'is_finished' => $speaker->is_finished,
             'finished_at_ms' => $speaker->finished_at_ms,
@@ -129,6 +135,10 @@ class MasPresenter
             'timing_mode' => $room->timing_mode,
             'global_seconds' => $room->global_seconds,
             'order_mode' => $room->order_mode,
+            'room_mode' => $room->room_mode ?? 'custom',
+            'custom_mode_label' => $room->custom_mode_label ?? '',
+            'mode_config' => $room->mode_config ?? [],
+            'screen_share_enabled' => (bool) ($room->screen_share_enabled ?? false),
             'storage_used_bytes' => $room->storage_used_bytes,
             'created_at_ms' => $room->created_at_ms,
             'speaker_count' => $speakers->count(),
@@ -181,6 +191,10 @@ class MasPresenter
             'speakers' => $speakers,
             'live_files' => $liveFiles,
             'recording_status' => $snapshot['recording_status'],
+            'room_mode' => $room->room_mode ?? 'custom',
+            'custom_mode_label' => $room->custom_mode_label ?? '',
+            'mode_config' => $room->mode_config ?? [],
+            'screen_share_enabled' => (bool) ($room->screen_share_enabled ?? false),
         ];
     }
 
@@ -229,6 +243,10 @@ class MasPresenter
             'finished_speakers' => $snapshot['finished_speakers'],
             'speakers' => $speakers,
             'live_files' => $liveFiles,
+            'room_mode' => $room->room_mode ?? 'custom',
+            'custom_mode_label' => $room->custom_mode_label ?? '',
+            'mode_config' => $room->mode_config ?? [],
+            'screen_share_enabled' => (bool) ($room->screen_share_enabled ?? false),
         ];
     }
 

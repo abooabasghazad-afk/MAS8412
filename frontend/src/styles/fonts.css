@@ -1,0 +1,17 @@
+/* فونت‌های اصلی سامانه — همان دو فونت قبلی سایت (Lalezar برای تیتر و تایمر، Mada برای متن). */
+
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/lalezar.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mada';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/mada.woff2') format('woff2');
+}

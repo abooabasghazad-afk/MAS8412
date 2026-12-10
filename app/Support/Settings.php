@@ -27,6 +27,11 @@ class Settings
 
     public function get(string $key, mixed $default = null): mixed
     {
+        // تنظیمات قابل ویرایش از پنل مدیر، اولویت دارند.
+        if (array_key_exists($key, SiteConfig::EDITABLE)) {
+            return SiteConfig::get($key, $this->values[$key] ?? $default);
+        }
+
         return $this->values[$key] ?? $default;
     }
 
@@ -42,17 +47,17 @@ class Settings
 
     public function maxUploadBytes(): int
     {
-        return (int) $this->values['max_upload_mb'] * 1024 * 1024;
+        return (int) $this->get('max_upload_mb') * 1024 * 1024;
     }
 
     public function maxRoomStorageBytes(): int
     {
-        return (int) $this->values['max_room_storage_mb'] * 1024 * 1024;
+        return (int) $this->get('max_room_storage_mb') * 1024 * 1024;
     }
 
     public function maxUserStorageBytes(): int
     {
-        return (int) $this->values['max_user_storage_mb'] * 1024 * 1024;
+        return (int) $this->get('max_user_storage_mb') * 1024 * 1024;
     }
 
     public function maxRecordingSeconds(): int

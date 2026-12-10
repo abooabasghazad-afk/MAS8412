@@ -14,6 +14,8 @@ class UpdateProfileRequest extends MasFormRequest
             'job' => ['nullable', 'string', 'max:120'],
             'timezone' => ['nullable', 'string', 'max:64', Rule::in(timezone_identifiers_list())],
             'calendar' => ['nullable', Rule::in(['jalali', 'gregorian'])],
+            'preferred_language' => ['nullable', Rule::in(['fa', 'en', 'ar'])],
+            'theme' => ['nullable', Rule::in(['light', 'dark', 'system'])],
         ];
     }
 }

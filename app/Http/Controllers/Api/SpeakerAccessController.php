@@ -19,6 +19,7 @@ use App\Models\Speaker;
 use App\Presenters\MasPresenter;
 use App\Services\RateLimiter;
 use App\Services\RecordingService;
+use App\Services\RoomInteractionService;
 use App\Services\RoomService;
 use App\Services\SecurityService;
 use App\Services\SpeakerAccessService;
@@ -40,6 +41,7 @@ class SpeakerAccessController extends Controller
         private readonly TimerService $timerService,
         private readonly SecurityService $security,
         private readonly Settings $settings,
+        private readonly RoomInteractionService $interactions,
     ) {
     }
 
@@ -233,5 +235,56 @@ class SpeakerAccessController extends Controller
             'file' => MasPresenter::file($file),
             'review' => 'pending',
         ]);
+    }
+
+    // ── اشتراک صفحه توسط سخنران ───────────────────────────────
+    public function screenShareStart(Request $request, string $token): JsonResponse
+    {
+        [$room, $speaker] = $this->context($request);
+        $session = $this->interactions->startScreenShare($room, 'speaker', $speaker->id);
+
+        return response()->json(['ok' => true, 'session' => $session]);
+    }
+
+    public function screenShareStop(Request $request, string $token): JsonResponse
+    {
+        [$room, $speaker] = $this->context($request);
+        $session = $this->interactions->activeSession($room);
+        if ($session && $session->sharer_type === 'speaker' && (int) $session->sharer_id === (int) $speaker->id) {
+            $this->interactions->stopScreenShare($room, $session->id);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function screenShareSignals(Request $request, string $token): JsonResponse
+    {
+        [$room] = $this->context($request);
+        $sessionId = (int) $request->query('session_id', 0);
+        $afterId = (int) $request->query('after_id', 0);
+        $signals = $this->interactions->pollSignals($room, $sessionId, '', 'sharer', $afterId);
+
+        return response()->json(['ok' => true, 'signals' => $signals]);
+    }
+
+    public function screenShareSendSignal(Request $request, string $token): JsonResponse
+    {
+        [$room] = $this->context($request);
+        $data = $request->validate([
+            'session_id' => ['required', 'integer'],
+            'viewer_key' => ['required', 'string', 'max:128'],
+            'signal_type' => ['required', 'string', 'max:16'],
+            'payload' => ['nullable', 'array'],
+        ]);
+        $signal = $this->interactions->addSignal(
+            $room,
+            (int) $data['session_id'],
+            (string) $data['viewer_key'],
+            'sharer',
+            (string) $data['signal_type'],
+            (array) ($data['payload'] ?? []),
+        );
+
+        return response()->json(['ok' => true, 'signal' => $signal]);
     }
 }

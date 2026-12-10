@@ -23,6 +23,8 @@ class User extends Model
         'updated_at_ms' => 'integer',
         'last_login_at_ms' => 'integer',
         'version' => 'integer',
+        'notifications_enabled' => 'boolean',
+        'room_defaults' => 'array',
     ];
 
     public function rooms(): HasMany

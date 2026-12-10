@@ -25,8 +25,10 @@ class SpeakerService
         ?int $age = null,
         string $description = '',
         ?int $speakingSeconds = null,
+        string $team = '',
+        bool $isCandidate = false,
     ): Speaker {
-        return DB::transaction(function () use ($roomParam, $name, $gender, $age, $description, $speakingSeconds) {
+        return DB::transaction(function () use ($roomParam, $name, $gender, $age, $description, $speakingSeconds, $team, $isCandidate) {
             $room = Room::query()->where('id', $roomParam->id)->lockForUpdate()->firstOrFail();
             $count = Speaker::query()->where('room_id', $room->id)->count();
             if ($count >= $room->capacity) {
@@ -46,6 +48,8 @@ class SpeakerService
                 'gender' => $gender,
                 'age' => $age,
                 'description' => Mas::normalizePersianText($description),
+                'team' => $team,
+                'is_candidate' => $isCandidate,
                 'speaking_seconds' => $secs,
                 'is_finished' => false,
                 'finished_at_ms' => 0,
@@ -73,8 +77,10 @@ class SpeakerService
         ?int $age = null,
         string $description = '',
         ?int $speakingSeconds = null,
+        string $team = '',
+        bool $isCandidate = false,
     ): Speaker {
-        return DB::transaction(function () use ($speakerParam, $name, $gender, $age, $description, $speakingSeconds) {
+        return DB::transaction(function () use ($speakerParam, $name, $gender, $age, $description, $speakingSeconds, $team, $isCandidate) {
             $room = Room::query()->where('id', $speakerParam->room_id)->lockForUpdate()->firstOrFail();
             $speaker = Speaker::query()
                 ->where('id', $speakerParam->id)->where('room_id', $room->id)
@@ -84,6 +90,8 @@ class SpeakerService
             $speaker->gender = $gender;
             $speaker->age = $age;
             $speaker->description = Mas::normalizePersianText($description);
+            $speaker->team = $team;
+            $speaker->is_candidate = $isCandidate;
             if ($room->timing_mode === 'individual' && $speakingSeconds) {
                 $speaker->speaking_seconds = $speakingSeconds;
             }
